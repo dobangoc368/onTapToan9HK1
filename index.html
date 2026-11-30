@@ -277,7 +277,7 @@
       <!-- Bottom Submit Box -->
       <div id="bottom-submit-box" class="bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-sm">
         <p class="text-sm text-slate-600 mb-4">
-          Bấm nút bên dưới để chốt điểm toàn bài và tự động gửi kết quả về cho cô giáo.
+          Bấm nút bên dưới để chốt điểm toàn bài và tự động gửi kết quả về cho Thầy.
         </p>
         <button id="btn-submit-bottom"
           class="px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-md transition">
@@ -1116,8 +1116,8 @@
         const sc = computeScore(true);
         const rem = 30 - sc.checkedCount;
         const msg = rem > 0
-          ? `Em còn ${rem} ý chưa bấm "Kiểm tra". Nếu nộp bài ngay, hệ thống sẽ tự động chấm tất cả các ý còn lại và gửi điểm cho cô giáo.`
-          : `Em đã kiểm tra đủ 30/30 ý! Bấm "Đồng ý" để chốt điểm và gửi kết quả về cho cô giáo.`;
+          ? `Em còn ${rem} ý chưa bấm "Kiểm tra". Nếu nộp bài ngay, hệ thống sẽ tự động chấm tất cả các ý còn lại và gửi điểm cho Thầy.`
+          : `Em đã kiểm tra đủ 30/30 ý! Bấm "Đồng ý" để chốt điểm và gửi kết quả về cho Thầy Ngọc.`;
         const ok = await askConfirm("Xác nhận nộp bài?", msg);
         if (ok) finalizeSubmit(false);
       };
