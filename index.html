@@ -1,1 +1,1068 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Toán 9 – Cuối học kì I (Lớp 9.1)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX for crisp LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .katex { font-size: 1.06em; }
+    sup { font-size: .75em; line-height: 0; }
+    summary::-webkit-details-marker { display: none; }
+    summary { list-style: none; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+          T9
+        </div>
+        <div>
+          <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Ôn tập Toán 9 – Cuối học kì I</h1>
+          <p class="text-xs text-slate-500">Lớp 9.1 • 5 Mã Đề • 79 câu trắc nghiệm + 69 bài tự luận • 60 phút</p>
+        </div>
+      </div>
+      <button id="btn-home-top" class="hidden text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+        Trang chủ
+      </button>
+    </div>
+
+    <!-- Live Exam Status Bar -->
+    <div id="exam-status-bar" class="hidden bg-indigo-50 border-t border-indigo-100">
+      <div class="max-w-4xl mx-auto px-4 py-2.5 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <span class="font-bold text-indigo-950" id="bar-student-name">Học sinh</span>
+            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-semibold text-xs" id="bar-exam-code">Mã 101</span>
+            <span class="text-slate-600">Đã chấm: <strong id="bar-progress" class="text-indigo-700">0/16</strong> câu</span>
+            <span class="text-slate-600">Điểm hiện tại: <strong id="bar-score" class="text-emerald-700">0</strong>/10</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5 font-mono font-bold text-rose-600 bg-white px-3 py-1 rounded-xl border border-rose-200 shadow-xs">
+              <span>⏱</span>
+              <span id="bar-timer">60:00</span>
+            </div>
+            <button id="btn-submit-top" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+              Nộp bài
+            </button>
+          </div>
+        </div>
+        <!-- Progress bar -->
+        <div class="w-full h-1.5 bg-indigo-200/70 rounded-full overflow-hidden">
+          <div id="bar-prog-fill" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
+
+    <!-- TABS -->
+    <div class="max-w-xl mx-auto grid grid-cols-2 gap-2 mb-4" role="tablist">
+      <button id="tab-tn" role="tab" type="button"></button>
+      <button id="tab-tl" role="tab" type="button"></button>
+    </div>
+
+    <div id="view-tn">
+    <!-- SCREEN 1: HOME / START SCREEN -->
+    <section id="screen-start" class="max-w-xl mx-auto fade-in space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-semibold text-xs mb-2">
+            CHẾ ĐỘ LUYỆN TẬP TỨC THÌ
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Bắt đầu ôn tập Toán 9</h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Chọn tên của em để bắt đầu. Bấm <strong>Kiểm tra</strong> sau mỗi câu để xem ngay Đúng/Sai và lời giải chi tiết.
+          </p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-3 gap-3 mb-5 text-center">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="text-lg font-extrabold text-indigo-600">60 phút</div>
+            <div class="text-xs text-slate-500">Thời gian</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="text-lg font-extrabold text-emerald-600">16 câu</div>
+            <div class="text-xs text-slate-500">mỗi mã đề</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="text-lg font-extrabold text-amber-600">10,0 đ</div>
+            <div class="text-xs text-slate-500">Thang điểm</div>
+          </div>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-6 text-xs sm:text-sm text-blue-900 space-y-1">
+          <p><strong>Cấu trúc đề (Thang điểm 10):</strong></p>
+          <p>• <strong>Trắc nghiệm:</strong> mỗi mã đề 15–16 câu, chia đều điểm.</p>
+          <p>• Làm đủ <strong>5 mã đề</strong> là em ôn hết 79 câu của ngân hàng.</p>
+          <p>• <strong>Tự luận:</strong> 14 dạng, 69 bài có gợi ý và đáp số (ở thẻ "Tự luận").</p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Student Name Search & Select -->
+          <div>
+            <label for="flt" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Họ và tên học sinh (Lớp 9.1) <span class="text-rose-500">*</span>
+            </label>
+            <input id="flt" type="text" placeholder="🔍 Gõ vài chữ để lọc nhanh tên của em..." autocomplete="off"
+              class="w-full px-4 py-2.5 mb-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+            <select id="nm"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-medium text-slate-800">
+            </select>
+            <input id="cl" type="hidden" value="9.1" />
+          </div>
+
+          <!-- Exam Code Picker -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-sm font-semibold text-slate-700">Chọn mã đề (hoặc để hệ thống tự chọn)</label>
+              <span class="text-xs text-slate-500">5 mã đề tráo tự động</span>
+            </div>
+            <div id="codes" class="grid grid-cols-5 gap-2"></div>
+          </div>
+
+          <div id="completed-history-box" class="hidden text-xs text-indigo-800 bg-indigo-50 p-3 rounded-xl border border-indigo-100"></div>
+
+          <div id="err-box" class="hidden text-sm text-rose-700 bg-rose-50 border border-rose-200 p-3 rounded-xl font-medium"></div>
+
+          <button id="btn-start"
+            class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-md transition active:scale-[0.99]">
+            Bắt đầu làm bài ngay →
+          </button>
+        </div>
+      </div>
+
+      <!-- Resume Unfinished Exam Card -->
+      <div id="resume-card" class="hidden bg-amber-50 rounded-2xl border border-amber-200 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="text-sm text-amber-950" id="resume-text"></div>
+        <button id="btn-resume" class="shrink-0 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm transition">
+          Tiếp tục làm bài
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: RESULT SUMMARY BANNER (Shown at top after submission) -->
+    <section id="result-banner" class="hidden mb-6 fade-in">
+      <div class="bg-white rounded-2xl shadow-md border-2 border-indigo-200 p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="text-center md:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs mb-2">
+              ĐÃ HOÀN THÀNH BÀI ÔN TẬP
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900" id="res-title">Kết quả</h2>
+            <p class="text-sm text-slate-600 mt-1" id="res-meta"></p>
+            <div id="res-sync-box" class="mt-3 flex flex-wrap items-center justify-center md:justify-start gap-2">
+              <span id="res-sync-status" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800">
+                ⏳ Đang gửi điểm về cho Thầy Ngọc...
+              </span>
+              <button id="btn-resend" class="hidden px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
+                Gửi lại điểm
+              </button>
+            </div>
+          </div>
+
+          <div class="text-center bg-indigo-50 border border-indigo-100 rounded-2xl px-8 py-5 min-w-[175px]">
+            <div class="text-xs font-semibold text-indigo-700 uppercase tracking-wider">Tổng điểm</div>
+            <div class="text-4xl sm:text-5xl font-extrabold text-indigo-700 mt-1" id="res-score">0</div>
+            <div class="text-xs text-slate-500 mt-1">Thang điểm 10</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-slate-100 text-center">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="text-xs text-slate-500">Đúng</div>
+            <div class="text-base sm:text-lg font-bold text-emerald-700" id="res-right">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="text-xs text-slate-500">Sai</div>
+            <div class="text-base sm:text-lg font-bold text-rose-700" id="res-wrong">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="text-xs text-slate-500">Bỏ trống</div>
+            <div class="text-base sm:text-lg font-bold text-slate-800" id="res-blank">0</div>
+          </div>
+        </div>
+
+        <!-- Topic Weakness Diagnostic Report -->
+        <div id="res-topic-report" class="mt-6 pt-6 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">📊 Báo cáo phân tích kiến thức (đã gửi kèm cho Thầy Ngọc)</h3>
+            <span id="res-weak-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <div id="res-weak-summary" class="text-xs sm:text-sm p-3.5 rounded-xl mb-3 leading-relaxed"></div>
+          <div id="res-topic-bars" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button id="btn-retry-new"
+            class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-md transition">
+            🔄 Làm lại (Đổi sang mã đề mới &amp; tráo câu)
+          </button>
+          <button id="btn-copy-res"
+            class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition">
+            📋 Chép kết quả
+          </button>
+          <button id="btn-back-home"
+            class="px-4 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            Chọn mã khác
+          </button>
+        </div>
+        <p class="text-center text-xs text-slate-500 mt-3">
+          Cuộn xuống bên dưới để xem lại toàn bộ phân tích và lời giải chi tiết của từng câu.
+        </p>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: EXAM PAPER -->
+    <section id="screen-exam" class="hidden fade-in space-y-8">
+      <!-- Top quick actions during exam -->
+      <div id="exam-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <div class="text-xs sm:text-sm text-slate-600">
+          💡 Làm xong câu nào em bấm <strong>Kiểm tra</strong> để xem ngay Đúng/Sai và giải thích nhé!
+        </div>
+        <button id="btn-shuffle-now" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition">
+          🔀 Tráo đề mới
+        </button>
+      </div>
+
+      <div>
+        <h2 class="text-base sm:text-lg font-extrabold text-indigo-950 flex items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-xs sm:text-sm">Trắc nghiệm</span>
+          Chọn một phương án đúng
+        </h2>
+        <div id="mc-list" class="space-y-4"></div>
+      </div>
+
+      <!-- Bottom Submit Box -->
+      <div id="bottom-submit-box" class="bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-sm">
+        <p class="text-sm text-slate-600 mb-4">
+          Bấm nút bên dưới để chốt điểm toàn bài và tự động gửi kết quả về cho Thầy Ngọc.
+        </p>
+        <button id="btn-submit-bottom"
+          class="px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-md transition">
+          ✅ Nộp bài cho Thầy Ngọc
+        </button>
+      </div>
+    </section>
+
+    </div>
+
+    <!-- TỰ LUẬN -->
+    <section id="view-tl" class="hidden fade-in">
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 text-xs sm:text-sm text-amber-900">
+        💡 Em làm ra vở: điền các chỗ trống …… trong "Các bước làm", bí thì mở <strong>Gợi ý</strong>, làm xong mới mở <strong>Đáp số</strong> để đối chiếu. Phần tự luận không tính vào điểm.
+      </div>
+      <div class="flex gap-2 mb-3">
+        <button id="btn-open-all" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">Mở tất cả</button>
+        <button id="btn-close-all" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">Thu gọn</button>
+      </div>
+      <div id="tl-list" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- Custom Confirm Modal (No native confirm/alert) -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl fade-in">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Xác nhận</h3>
+      <p id="modal-msg" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">
+          Hủy
+        </button>
+        <button id="modal-ok" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm">
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+    Ôn tập Toán 9 – Cuối học kì I • Lớp 9.1 • Tự động chấm điểm &amp; đồng bộ Google Drive
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU "ÔN TẬP TOÁN 9 HK1 – BẢN TINH TÚY", GOOGLE FORM, DS LỚP 9.1
+    //    ALL: câu trắc nghiệm {t: chủ đề, q: đề, o: phương án (o[0] là đáp án đúng), e: lời giải}
+    //    TL : các dạng tự luận
+    // =========================================================================
+    const ALL = [{"t":"Phương trình","l":"B","q":"Tập nghiệm của phương trình $(2x - 3)(x + 5) = 0$ là","o":["$x = \\dfrac{3}{2}$ hoặc $x = -5$","$x = -\\dfrac{3}{2}$ hoặc $x = 5$","$x = \\dfrac{3}{2}$ hoặc $x = 5$","$x = -\\dfrac{3}{2}$ hoặc $x = -5$"],"e":"Tích bằng 0 khi một thừa số bằng 0: $2x - 3 = 0 \\Rightarrow  x = \\dfrac{3}{2}$; $x + 5 = 0 \\Rightarrow  x = -5$."},{"t":"Phương trình","l":"B","q":"Điều kiện xác định của phương trình $\\dfrac{1}{x - 2} + \\dfrac{3}{x + 2} = \\dfrac{8}{x^{2} - 4}$ là","o":["$x \\ne  2$ và $x \\ne  -2$","$x \\ne  2$","$x \\ne  -2$","$x \\ne  4$"],"e":"Các mẫu khác $0$: $x - 2 \\ne  0$, $x + 2 \\ne  0$ và $x^{2} - 4 = (x - 2)(x + 2) \\ne  0$."},{"t":"Phương trình","l":"H","q":"Đưa phương trình $2x(x - 6) - x + 6 = 0$ về phương trình tích, kết quả là","o":["$(2x - 1)(x - 6) = 0$","$x(x - 6) = 0$","$(2x - 1)(x + 6) = 0$","$(2x + 1)(x - 6) = 0$"],"e":"$-x + 6 = -(x - 6)$ nên $2x(x - 6) - (x - 6) = (x - 6)(2x - 1) = 0$."},{"t":"Phương trình","l":"B","q":"Điều kiện xác định của phương trình $\\dfrac{2x}{x + 3} + \\dfrac{1}{x - 1} = 2$ là","o":["$x \\ne -3$ và $x \\ne 1$","$x \\ne 3$ và $x \\ne -1$","$x \\ne -3$ và $x \\ne 0$","$x \\ne 1$"],"e":"Các mẫu khác $0$: $x + 3 \\ne 0 \\Rightarrow x \\ne -3$ và $x - 1 \\ne 0 \\Rightarrow x \\ne 1$."},{"t":"Hệ phương trình","l":"H","q":"Cặp số nào sau đây là nghiệm của hệ phương trình $\\begin{cases}2x - y = 4\\\\x + 3y = 9\\end{cases}$ ?","o":["$(3; 2)$","$(2; 3)$","$(4; 4)$","$(1; -2)$"],"e":"Thay $(3; 2)$: $2\\cdot 3 - 2 = 4$ và $3 + 3\\cdot 2 = 9$, thỏa cả hai phương trình. Các cặp còn lại không thỏa phương trình thứ hai (hoặc thứ nhất)."},{"t":"Hệ phương trình","l":"H","q":"Biết cặp số $(2; -1)$ là nghiệm của hệ phương trình $\\begin{cases}mx + y = 5\\\\x - 2y = 4\\end{cases}$. Giá trị của $\\text{m}$ bằng","o":["$3$","$2$","$-3$","$6$"],"e":"Thay $x = 2, y = -1$ vào phương trình thứ nhất: $2\\text{m} - 1 = 5 \\Rightarrow  \\text{m} = 3$ (phương trình thứ hai thỏa: $2 + 2 = 4$)."},{"t":"Hệ phương trình","l":"B","q":"Phương trình nào sau đây là phương trình bậc nhất hai ẩn?","o":["$3x + 2y = 0$","$x^{2} + 1 = 0$","$\\dfrac{1}{x} + \\dfrac{1}{y} = 0$","$0x + 0y = 10$"],"e":"Phương trình bậc nhất hai ẩn có dạng $ax + by = c$ với $a, b$ không đồng thời bằng $0$. $0x + 0y = 10$ có $a = b = 0$ nên không phải; $x^{2} + 1 = 0$ chỉ có một ẩn; $\\dfrac{1}{x} + \\dfrac{1}{y} = 0$ không có dạng $ax + by = c$."},{"t":"Hệ phương trình","l":"B","q":"Nghiệm tổng quát của phương trình $2x - y = 3$ là","o":["$(x;\\ 2x - 3)$ với $x \\in \\mathbb{R}$ tùy ý","$(x;\\ 2x + 3)$ với $x \\in \\mathbb{R}$ tùy ý","$(x;\\ 3 - 2x)$ với $x \\in \\mathbb{R}$ tùy ý","$(x;\\ 3x - 2)$ với $x \\in \\mathbb{R}$ tùy ý"],"e":"Rút $y$ theo $x$: $y = 2x - 3$. Vậy nghiệm tổng quát là $(x;\\ 2x - 3)$ với $x \\in \\mathbb{R}$."},{"t":"Hệ phương trình","l":"H","q":"Biết $(x_0; y_0)$ là nghiệm của hệ phương trình $\\begin{cases}2x + y = 3\\\\x - 3y = 5\\end{cases}$. Tính $x_0^{2} + y_0^{2}$.","o":["$5$","$-3$","$-5$","$3$"],"e":"Từ $2x + y = 3$ suy ra $y = 3 - 2x$. Thế vào phương trình thứ hai: $x - 3(3 - 2x) = 5 \\Rightarrow 7x = 14 \\Rightarrow x = 2$, $y = -1$. Do đó $x_0^{2} + y_0^{2} = 4 + 1 = 5$."},{"t":"Hệ phương trình","l":"B","q":"Hệ phương trình nào sau đây KHÔNG phải là hệ hai phương trình bậc nhất hai ẩn?","o":["$\\begin{cases}3x^{2} + y = 4\\\\x - 2y = 1\\end{cases}$","$\\begin{cases}2x - y = 3\\\\0x + 3y = 6\\end{cases}$","$\\begin{cases}x + y = 0\\\\4x - 0y = -1\\end{cases}$","$\\begin{cases}0x - y = 2\\\\5x + 0y = 7\\end{cases}$"],"e":"Phương trình $3x^{2} + y = 4$ chứa $x^{2}$ nên không phải bậc nhất hai ẩn. Ba hệ còn lại gồm các phương trình dạng $ax + by = c$ có $a \\ne 0$ hoặc $b \\ne 0$."},{"t":"Hệ phương trình","l":"B","q":"Cặp số nào dưới đây là một nghiệm của phương trình $-x + 2y = 3$?","o":["$(-1; 1)$","$(1; 1)$","$(2; 1)$","$(2; 2)$"],"e":"Thay $(-1; 1)$: $-(-1) + 2\\cdot 1 = 3$ (đúng). Với $(1; 1)$, $(2; 1)$, $(2; 2)$ vế trái lần lượt bằng $1$, $0$, $2$, khác $3$."},{"t":"Hệ phương trình","l":"H","q":"Cặp số $(1; -2)$ là nghiệm của hệ phương trình nào sau đây?","o":["$\\begin{cases}x + y = -1\\\\2x - y = 4\\end{cases}$","$\\begin{cases}x - y = -1\\\\2x + y = 0\\end{cases}$","$\\begin{cases}x + y = 1\\\\x - 2y = 5\\end{cases}$","$\\begin{cases}2x + y = 0\\\\x - y = 1\\end{cases}$"],"e":"Thay $x = 1,\\ y = -2$ vào hệ đầu: $1 - 2 = -1$ và $2 + 2 = 4$ (đúng cả hai). Các hệ còn lại có ít nhất một phương trình không thỏa."},{"t":"Bất phương trình","l":"B","q":"Cho $a > b$. Khẳng định nào sau đây sai?","o":["$-2a > -2b$","$a + 2 > b + 2$","$3a > 3b$","$a - 5 > b - 5$"],"e":"Nhân hai vế với số âm phải đổi chiều: $a > b \\Rightarrow  -2a < -2b$, nên khẳng định $-2a > -2b$ sai."},{"t":"Bất phương trình","l":"B","q":"Cho $a < b$ và $c < 0$. Khẳng định nào sau đây đúng?","o":["$ac > bc$","$ac < bc$","$a + c > b + c$","$a - c > b - c$"],"e":"Nhân hai vế của $a < b$ với số âm $c$ thì đổi chiều: $ac > bc$."},{"t":"Bất phương trình","l":"B","q":"Nghiệm của bất phương trình $2x - 6 \\ge  0$ là","o":["$x \\ge  3$","$x \\le  3$","$x \\ge  -3$","$x > 3$"],"e":"$2x \\ge  6 \\Rightarrow  x \\ge  3$."},{"t":"Bất phương trình","l":"B","q":"Nghiệm của bất phương trình $-2x + 6 > 0$ là","o":["$x < 3$","$x > 3$","$x < -3$","$x > -3$"],"e":"$-2x > -6$; chia hai vế cho $-2$ và đổi chiều: $x < 3$."},{"t":"Bất phương trình","l":"B","q":"Số nguyên lớn nhất thỏa mãn bất phương trình $2x - 1 < 7$ là","o":["$3$","$4$","$5$","$2$"],"e":"$2x < 8 \\Rightarrow  x < 4$, số nguyên lớn nhất là $3$."},{"t":"Bất phương trình","l":"B","q":"Khẳng định nào sau đây là sai?","o":["$\\sqrt{3} + 5 > 7$","$2025{,}11 < 2026{,}11$","$3 + 2^{2025} < 3 + 2^{2026}$","$-13\\,200 + 2 > -13\\,201 + 2$"],"e":"$\\sqrt{3} + 5 \\approx 6{,}73 < 7$ nên $\\sqrt{3} + 5 > 7$ là sai. Ba khẳng định còn lại đều đúng."},{"t":"Bất phương trình","l":"H","q":"Cho số thực $a \\ge 2$. Khẳng định nào sau đây luôn đúng?","o":["$5 - 3a \\le -1$","$5 - 3a \\ge -1$","$5 - 3a \\le -6$","$5 - 3a \\ge 11$"],"e":"$a \\ge 2$, nhân hai vế với $-3$ (đổi chiều): $-3a \\le -6$. Cộng $5$: $5 - 3a \\le -1$."},{"t":"Căn bậc hai, bậc ba","l":"B","q":"Căn bậc hai của $64$ là","o":["$8$ và $-8$","$8$","$-8$","$32$"],"e":"Số dương $64$ có hai căn bậc hai là $8$ và $-8$ (căn bậc hai số học của $64$ là $8$)."},{"t":"Căn bậc hai, bậc ba","l":"B","q":"Căn bậc hai số học của $0{,}49$ là","o":["$0{,}7$","$0{,}07$","$0{,}245$","$49$"],"e":"$0{,}7^{2} = 0{,}49$ nên căn bậc hai số học của $0{,}49$ là $0{,}7$."},{"t":"Căn bậc hai, bậc ba","l":"B","q":"Giá trị của $\\sqrt{(-6)^{2}}$ bằng","o":["$6$","$-6$","$±6$","$36$"],"e":"$\\sqrt{A^{2}} = |A|$ nên $\\sqrt{(-6)^{2}} = |-6| = 6$."},{"t":"Căn bậc hai, bậc ba","l":"B","q":"Giá trị của $\\sqrt[3]{-125}$ bằng","o":["$-5$","$5$","$-25$","$±5$"],"e":"Căn bậc ba của $-125$ là $-5$ vì $(-5)^{3} = -125$."},{"t":"Căn bậc hai, bậc ba","l":"B","q":"Khẳng định nào sau đây đúng?","o":["$\\sqrt[3]{-8} = -2$","$\\sqrt{9} = ±3$","$\\sqrt[3]{27} = 9$","$\\sqrt{(-4)^{2}} = -4$"],"e":"$(-2)^{3} = -8$ nên $\\sqrt[3]{-8} = -2$; còn $\\sqrt{9} = 3$, $\\sqrt[3]{27} = 3$, $\\sqrt{(-4)^{2}} = 4$."},{"t":"Căn bậc hai, bậc ba","l":"B","q":"Với cách đưa thừa số ra ngoài dấu căn, $\\sqrt{75}$ bằng","o":["$5\\sqrt{3}$","$3\\sqrt{5}$","$25\\sqrt{3}$","$15\\sqrt{5}$"],"e":"$\\sqrt{75} = \\sqrt{25\\cdot 3} = 5\\sqrt{3}$."},{"t":"Căn bậc hai, bậc ba","l":"B","q":"Biểu thức $3\\sqrt{2}$ bằng","o":["$\\sqrt{18}$","$\\sqrt{6}$","$\\sqrt{12}$","$\\sqrt{32}$"],"e":"Đưa thừa số vào trong dấu căn: $3\\sqrt{2} = \\sqrt{3^{2}\\cdot 2} = \\sqrt{18}$."},{"t":"Căn bậc hai, bậc ba","l":"B","q":"Giá trị của biểu thức $\\sqrt{12} \\cdot  \\sqrt{3}$ bằng","o":["$6$","$36$","$4$","$15$"],"e":"$\\sqrt{12} \\cdot  \\sqrt{3} = \\sqrt{12\\cdot 3} = \\sqrt{36} = 6$."},{"t":"Căn bậc hai, bậc ba","l":"B","q":"Với $x \\ge  0$, biểu thức $\\sqrt{25x^{2}}$ bằng","o":["$5x$","$25x$","$5x^{2}$","$-5x$"],"e":"$\\sqrt{25x^{2}} = \\sqrt{(5x)^{2}} = |5x| = 5x$ vì $x \\ge  0$."},{"t":"Căn bậc hai, bậc ba","l":"B","q":"Giá trị của biểu thức $\\dfrac{\\sqrt{32}}{\\sqrt{2}}$ bằng","o":["$4$","$16$","$2$","$8$"],"e":"$\\dfrac{\\sqrt{32}}{\\sqrt{2}} = \\sqrt{\\dfrac{32}{2}} = \\sqrt{16} = 4$."},{"t":"Căn bậc hai, bậc ba","l":"B","q":"Khẳng định nào sau đây đúng?","o":["$\\sqrt{(2x)^{2}} = |2x|$","$\\sqrt{(2x)^{2}} = 2x$","$\\sqrt{(2x)^{2}} = -2x$","$\\sqrt{(2x)^{2}} = 4x$"],"e":"Với mọi biểu thức $A$: $\\sqrt{A^{2}} = |A|$. Chỉ khi $x \\ge 0$ mới có $|2x| = 2x$."},{"t":"Căn bậc hai, bậc ba","l":"B","q":"Với $A, B$ là các biểu thức và $B > 0$, ta có","o":["$\\dfrac{A}{\\sqrt{B}} = \\dfrac{A\\sqrt{B}}{B}$","$\\dfrac{A}{\\sqrt{B}} = \\dfrac{A}{B}$","$\\dfrac{A}{\\sqrt{B}} = \\dfrac{\\sqrt{AB}}{B}$","$\\dfrac{\\sqrt{A}}{\\sqrt{B}} = \\dfrac{B\\sqrt{A}}{B}$"],"e":"Nhân cả tử và mẫu với $\\sqrt{B}$: $\\dfrac{A}{\\sqrt{B}} = \\dfrac{A\\sqrt{B}}{\\sqrt{B}\\cdot\\sqrt{B}} = \\dfrac{A\\sqrt{B}}{B}$."},{"t":"Căn bậc hai, bậc ba","l":"B","q":"Kết quả của biểu thức $\\sqrt[3]{125a^{3}}$ là","o":["$5a$","$-5a$","$15a$","$15a^{2}$"],"e":"$125a^{3} = (5a)^{3}$ nên $\\sqrt[3]{125a^{3}} = 5a$ (căn bậc ba không cần dấu giá trị tuyệt đối)."},{"t":"Căn thức","l":"H","q":"Giá trị của biểu thức $\\sqrt{45} + \\sqrt{20} - \\sqrt{5}$ bằng","o":["$4\\sqrt{5}$","$\\sqrt{60}$","$5\\sqrt{5}$","$2\\sqrt{5}$"],"e":"$\\sqrt{45} = 3\\sqrt{5}$; $\\sqrt{20} = 2\\sqrt{5}$ nên $3\\sqrt{5} + 2\\sqrt{5} - \\sqrt{5} = 4\\sqrt{5}$."},{"t":"Căn thức","l":"H","q":"Giá trị của biểu thức $(\\sqrt{12} - \\sqrt{3})^{2}$ bằng","o":["$3$","$9$","$15$","$6\\sqrt{3}$"],"e":"$\\sqrt{12} - \\sqrt{3} = 2\\sqrt{3} - \\sqrt{3} = \\sqrt{3}$ nên $(\\sqrt{3})^{2} = 3$."},{"t":"Căn thức","l":"H","q":"Giá trị của biểu thức $\\dfrac{1}{\\sqrt{7} - \\sqrt{5}} - \\dfrac{1}{\\sqrt{7} + \\sqrt{5}}$ bằng","o":["$\\sqrt{5}$","$2\\sqrt{5}$","$2$","$\\sqrt{7}$"],"e":"Trục căn thức: $\\dfrac{1}{\\sqrt{7} - \\sqrt{5}} = \\dfrac{\\sqrt{7} + \\sqrt{5}}{2}$ và $\\dfrac{1}{\\sqrt{7} + \\sqrt{5}} = \\dfrac{\\sqrt{7} - \\sqrt{5}}{2}$. Hiệu bằng $\\dfrac{2\\sqrt{5}}{2} = \\sqrt{5}$."},{"t":"Căn thức","l":"H","q":"Kết quả trục căn thức ở mẫu của $\\dfrac{2}{\\sqrt{3} - 1}$ là","o":["$\\sqrt{3} + 1$","$\\sqrt{3} - 1$","$2\\sqrt{3} + 2$","$2\\sqrt{3} - 2$"],"e":"$\\dfrac{2}{\\sqrt{3} - 1} = \\dfrac{2(\\sqrt{3} + 1)}{(\\sqrt{3})^{2} - 1^{2}} = \\dfrac{2(\\sqrt{3} + 1)}{2} = \\sqrt{3} + 1$."},{"t":"Căn thức","l":"H","q":"Giá trị của biểu thức $(\\sqrt{3} + 1)^{2} - (\\sqrt{3} - 1)^{2}$ bằng","o":["$4\\sqrt{3}$","$8$","$4$","$2\\sqrt{3}$"],"e":"$(4 + 2\\sqrt{3}) - (4 - 2\\sqrt{3}) = 4\\sqrt{3}$."},{"t":"Tỉ số lượng giác","l":"B","q":"Cho tam giác $ABC$ vuông tại $A$. Tỉ số $\\dfrac{AB}{BC}$ bằng","o":["$\\sin C$","$\\cos C$","$\\tan C$","$\\cot C$"],"e":"$AB$ là cạnh đối của góc $C$, $BC$ là cạnh huyền nên $\\dfrac{AB}{BC} = \\sin C$."},{"t":"Tỉ số lượng giác","l":"B","q":"Cho tam giác $ABC$ vuông tại $A$. Tỉ số $\\dfrac{AC}{AB}$ bằng","o":["$\\tan B$","$\\cot B$","$\\sin B$","$\\cos B$"],"e":"$AC$ là cạnh đối, $AB$ là cạnh kề của góc $B$ nên $\\dfrac{AC}{AB} = \\tan B$."},{"t":"Tỉ số lượng giác","l":"B","q":"Cho tam giác $ABC$ vuông tại $A$. Khẳng định nào sau đây đúng?","o":["$\\sin B = \\cos C$","$\\sin B = \\sin C$","$\\tan B = \\tan C$","$\\cos B = \\cos C$"],"e":"Hai góc nhọn $B$ và $C$ phụ nhau nên $\\sin B = \\cos C$."},{"t":"Tỉ số lượng giác","l":"B","q":"Giá trị của $\\sin 30^\\circ $ bằng","o":["$\\dfrac{1}{2}$","$\\dfrac{\\sqrt{3}}{2}$","$\\dfrac{\\sqrt{2}}{2}$","$1$"],"e":"Tỉ số lượng giác của góc đặc biệt: $\\sin 30^\\circ  = \\dfrac{1}{2}$."},{"t":"Tỉ số lượng giác","l":"B","q":"Giá trị của $\\tan 45^\\circ $ bằng","o":["$1$","$0$","$\\sqrt{2}$","$\\dfrac{1}{2}$"],"e":"Tỉ số lượng giác của góc đặc biệt: $\\tan 45^\\circ  = 1$."},{"t":"Tỉ số lượng giác","l":"H","q":"Cho tam giác $ABC$ vuông tại $A$ có $BC = 10$ cm, $\\widehat{B} = 30^\\circ $. Độ dài cạnh $AC$ bằng","o":["$5$ cm","$5\\sqrt{3}$ cm","$20$ cm","$\\dfrac{10}{\\sqrt{3}}$ cm"],"e":"$AC = BC \\cdot  \\sin B = 10 \\cdot  \\sin 30^\\circ  = 10 \\cdot  \\dfrac{1}{2} = 5$ (cm)."},{"t":"Tỉ số lượng giác","l":"H","q":"Cho tam giác $ABC$ vuông tại $A$ có $AB = 6$ cm, $\\widehat{C} = 45^\\circ $. Độ dài cạnh $BC$ bằng","o":["$6\\sqrt{2}$ cm","$6$ cm","$12$ cm","$3\\sqrt{2}$ cm"],"e":"$AB = BC \\cdot  \\sin C \\Rightarrow  BC = \\dfrac{AB}{\\sin 45^\\circ } = \\dfrac{6}{\\dfrac{\\sqrt{2}}{2}} = 6\\sqrt{2}$ (cm)."},{"t":"Tỉ số lượng giác","l":"H","q":"Cho tam giác $ABC$ vuông tại $A$ có $AC = 8$ cm và $\\tan B = \\dfrac{4}{3}$. Độ dài cạnh $AB$ bằng","o":["$6$ cm","$\\dfrac{32}{3}$ cm","$10$ cm","$4$ cm"],"e":"$\\tan B = \\dfrac{AC}{AB} \\Rightarrow  AB = \\dfrac{AC}{\\tan B} = \\dfrac{8}{\\dfrac{4}{3}} = 6$ (cm)."},{"t":"Tỉ số lượng giác","l":"H","q":"Cho tam giác $ABC$ vuông tại $A$ có $AB = 9$ cm, $AC = 12$ cm. Giá trị của $\\cos C$ bằng","o":["$\\dfrac{4}{5}$","$\\dfrac{3}{5}$","$\\dfrac{3}{4}$","$\\dfrac{5}{3}$"],"e":"$BC = \\sqrt{9^{2} + 12^{2}} = 15$ nên $\\cos C = \\dfrac{AC}{BC} = \\dfrac{12}{15} = \\dfrac{4}{5}$."},{"t":"Tỉ số lượng giác","l":"H","q":"Cho tam giác $ABC$ vuông tại $A$ có $BC = 12$ cm và $\\sin B = \\dfrac{2}{3}$. Độ dài cạnh $AC$ bằng","o":["$8$ cm","$18$ cm","$4\\sqrt{5}$ cm","$6$ cm"],"e":"$AC = BC \\cdot  \\sin B = 12 \\cdot  \\dfrac{2}{3} = 8$ (cm)."},{"t":"Tỉ số lượng giác","l":"B","q":"Với mọi góc nhọn $\\alpha$, ta có","o":["$\\sin(90^\\circ - \\alpha) = \\cos\\alpha$","$\\tan(90^\\circ - \\alpha) = \\cos\\alpha$","$\\cot(90^\\circ - \\alpha) = 1 - \\tan\\alpha$","$\\cot(90^\\circ - \\alpha) = \\sin\\alpha$"],"e":"Hai góc phụ nhau: sin góc này bằng cos góc kia, tan góc này bằng cot góc kia. Do đó $\\sin(90^\\circ - \\alpha) = \\cos\\alpha$ và $\\tan(90^\\circ - \\alpha) = \\cot\\alpha$."},{"t":"Tỉ số lượng giác","l":"H","q":"Cho tam giác $DEF$ vuông tại $D$ có $EF = 5$ cm và $\\widehat{E} = 40^\\circ$. Độ dài cạnh $DE$ làm tròn đến chữ số thập phân thứ nhất là","o":["$3{,}8$ cm","$0{,}4$ cm","$3{,}2$ cm","$4{,}2$ cm"],"e":"$DE$ là cạnh kề góc $E$, $EF$ là cạnh huyền: $DE = EF\\cdot\\cos E = 5\\cos 40^\\circ \\approx 3{,}83 \\approx 3{,}8$ (cm)."},{"t":"Đường tròn","l":"B","q":"Cho đường tròn $(O)$ và hai điểm $A, B$ thuộc $(O)$ sao cho $\\widehat{AOB} = 80^\\circ $. Số đo cung lớn $AB$ bằng","o":["$280^\\circ $","$80^\\circ $","$100^\\circ $","$160^\\circ $"],"e":"Số đo cung nhỏ $AB$ bằng số đo góc ở tâm $\\widehat{AOB} = 80^\\circ $, nên số đo cung lớn $AB$ là $360^\\circ  - 80^\\circ  = 280^\\circ $."},{"t":"Đường tròn","l":"B","q":"Đường tròn có bao nhiêu trục đối xứng?","o":["Vô số","$1$","$2$","$4$"],"e":"Mọi đường thẳng đi qua tâm đều là trục đối xứng của đường tròn nên có vô số trục đối xứng."},{"t":"Đường tròn","l":"B","q":"Dây lớn nhất của đường tròn $(O; 5\\,\\text{cm})$ có độ dài","o":["$10$ cm","$5$ cm","$15$ cm","$20$ cm"],"e":"Đường kính là dây lớn nhất nên độ dài bằng $2R = 10$ cm."},{"t":"Đường tròn","l":"B","q":"Cho đường tròn $(O; R)$, dây $AB$ và đường kính $CD$. Khẳng định nào sau đây đúng?","o":["$AB \\le  CD$","$AB > CD$","$AB = CD$","$AB < CD$"],"e":"Đường kính là dây lớn nhất nên $AB \\le  CD$ (dấu bằng khi $AB$ cũng là đường kính)."},{"t":"Đường tròn","l":"B","q":"Tâm đối xứng của đường tròn là","o":["tâm của đường tròn","một điểm bất kì trên đường tròn","trung điểm của một dây bất kì","đường tròn không có tâm đối xứng"],"e":"Đường tròn có tâm đối xứng là tâm của nó."},{"t":"Đường tròn","l":"B","q":"Cho đường tròn $(O)$ và dây $AB$ không đi qua $O$. Gọi $H$ là chân đường vuông góc kẻ từ $O$ đến $AB$. Khẳng định nào sau đây đúng?","o":["$HA = HB$","$HA > HB$","$HA = 2HB$","$HA < HB$"],"e":"Đường kính (hay đường thẳng qua tâm) vuông góc với dây thì đi qua trung điểm của dây nên $HA = HB$."},{"t":"Đường tròn","l":"B","q":"Diện tích hình vành khuyên giới hạn bởi hai đường tròn đồng tâm có bán kính $7$ cm và $4$ cm bằng","o":["$33\\pi $ cm²","$3\\pi $ cm²","$65\\pi $ cm²","$9\\pi $ cm²"],"e":"$S = \\pi (7^{2} - 4^{2}) = \\pi (49 - 16) = 33\\pi $ (cm²)."},{"t":"Đường tròn","l":"B","q":"Độ dài cung $60^\\circ $ của đường tròn có bán kính $6$ cm bằng","o":["$2\\pi $ cm","$6\\pi $ cm","$\\pi $ cm","$4\\pi $ cm"],"e":"$l = \\dfrac{\\pi  \\cdot  6 \\cdot  60}{180} = 2\\pi $ (cm)."},{"t":"Đường tròn","l":"B","q":"Diện tích hình quạt tròn bán kính $6$ cm, ứng với cung $120^\\circ $ bằng","o":["$12\\pi $ cm²","$6\\pi $ cm²","$24\\pi $ cm²","$4\\pi $ cm²"],"e":"$S = \\dfrac{\\pi  \\cdot  6^{2} \\cdot  120}{360} = 12\\pi $ (cm²)."},{"t":"Đường tròn","l":"B","q":"Chọn khẳng định đúng. Góc ở tâm là góc","o":["có đỉnh trùng với tâm đường tròn","có đỉnh nằm trên đường tròn","có hai cạnh là đường kính","có đỉnh nằm trên bán kính của đường tròn"],"e":"Góc ở tâm là góc có đỉnh trùng với tâm của đường tròn."},{"t":"Đường tròn","l":"B","q":"Công thức tính diện tích $S_q$ của hình quạt tròn bán kính $R$ ứng với cung $n^\\circ$ là","o":["$S_q = \\dfrac{n}{360}\\pi R^{2}$","$S_q = \\dfrac{n}{180}\\pi R^{2}$","$S_q = \\dfrac{n}{360}\\pi R$","$S_q = \\dfrac{n}{180}\\pi R$"],"e":"Hình quạt $n^\\circ$ chiếm $\\dfrac{n}{360}$ hình tròn nên $S_q = \\dfrac{n}{360}\\pi R^{2}$."},{"t":"Đường tròn","l":"B","q":"Công thức tính diện tích $S_v$ của hình vành khuyên tạo bởi hai đường tròn đồng tâm bán kính $R$ và $r$ ($R > r$) là","o":["$S_v = \\pi(R^{2} - r^{2})$","$S_v = \\pi(R - r)^{2}$","$S_v = \\pi(R^{2} + r^{2})$","$S_v = 2\\pi(R - r)$"],"e":"Diện tích hình tròn lớn trừ diện tích hình tròn nhỏ: $\\pi R^{2} - \\pi r^{2} = \\pi(R^{2} - r^{2})$."},{"t":"Đường tròn","l":"H","q":"Diện tích hình quạt tròn bán kính $R$ có độ dài cung tương ứng là $l$ được tính theo công thức nào?","o":["$S_q = \\dfrac{l\\cdot R}{2}$","$S_q = l\\cdot R$","$S_q = \\dfrac{l\\cdot R}{4}$","$S_q = \\dfrac{l^{2}\\cdot R}{2}$"],"e":"$S_q = \\dfrac{\\pi R^{2} n}{360}$ và $l = \\dfrac{\\pi R n}{180}$ nên $S_q = \\dfrac{l\\cdot R}{2}$ (giống công thức diện tích tam giác $\\dfrac{1}{2}\\cdot$ đáy $\\cdot$ cao)."},{"t":"Đường tròn","l":"B","q":"Tỉ số giữa diện tích hình quạt tròn ứng với cung $n^\\circ$ và diện tích cả hình tròn (cùng bán kính) bằng","o":["$\\dfrac{n}{360}$","$\\dfrac{n}{180}$","$\\dfrac{n}{90}$","$\\dfrac{n}{720}$"],"e":"$\\dfrac{\\dfrac{n}{360}\\pi R^{2}}{\\pi R^{2}} = \\dfrac{n}{360}$."},{"t":"Đường tròn","l":"B","q":"Dây đi qua tâm của đường tròn được gọi là","o":["đường kính","cung tròn","bán kính","tiếp tuyến"],"e":"Dây đi qua tâm là đường kính (dây lớn nhất của đường tròn). Bán kính chỉ là đoạn nối tâm với một điểm trên đường tròn, không phải dây."},{"t":"Vị trí tương đối","l":"B","q":"Cho hai đường tròn $(O; 8\\,\\text{cm})$ và $(O'; 3\\,\\text{cm})$ có $OO' = 5$ cm. Vị trí tương đối của hai đường tròn đó là","o":["tiếp xúc trong","tiếp xúc ngoài","cắt nhau","không giao nhau"],"e":"$OO' = 8 - 3 = R - r$ nên hai đường tròn tiếp xúc trong."},{"t":"Vị trí tương đối","l":"B","q":"Cho hai đường tròn $(O; 8\\,\\text{cm})$ và $(O'; 3\\,\\text{cm})$ có $OO' = 11$ cm. Vị trí tương đối của hai đường tròn đó là","o":["tiếp xúc ngoài","tiếp xúc trong","cắt nhau","không giao nhau"],"e":"$OO' = 11 = R + r$ nên hai đường tròn tiếp xúc ngoài."},{"t":"Vị trí tương đối","l":"B","q":"Cho hai đường tròn $(O; 3\\,\\text{cm})$ và $(O'; 4\\,\\text{cm})$ có $OO' = 5$ cm. Vị trí tương đối của hai đường tròn đó là","o":["cắt nhau","tiếp xúc ngoài","tiếp xúc trong","không giao nhau"],"e":"$|R - r| = 1 < OO' = 5 < R + r = 7$ nên hai đường tròn cắt nhau."},{"t":"Vị trí tương đối","l":"B","q":"Cho hai đường tròn $(O; 4\\,\\text{cm})$ và $(O'; 6\\,\\text{cm})$ có $OO' = 12$ cm. Vị trí tương đối của hai đường tròn đó là","o":["không giao nhau","tiếp xúc ngoài","cắt nhau","tiếp xúc trong"],"e":"$OO' = 12 > R + r = 10$ nên hai đường tròn ở ngoài nhau (không giao nhau)."},{"t":"Vị trí tương đối","l":"B","q":"Cho đường tròn $(O; 5\\,\\text{cm})$ và đường thẳng $d$ cách $O$ một khoảng $5$ cm. Vị trí tương đối của $d$ và $(O)$ là","o":["tiếp xúc nhau","cắt nhau tại hai điểm","không giao nhau","đường thẳng đi qua tâm"],"e":"Khoảng cách từ tâm đến đường thẳng bằng bán kính ($5 = 5$) nên đường thẳng tiếp xúc với đường tròn."},{"t":"Vị trí tương đối","l":"B","q":"Cho đường tròn $(O; 5\\,\\text{cm})$ và đường thẳng $d$ cách $O$ một khoảng $3$ cm. Vị trí tương đối của $d$ và $(O)$ là","o":["cắt nhau tại hai điểm","tiếp xúc nhau","không giao nhau","đi qua tâm $O$"],"e":"Khoảng cách từ tâm đến đường thẳng $3 < R = 5$ nên đường thẳng cắt đường tròn tại hai điểm."},{"t":"Vị trí tương đối","l":"B","q":"Cho đường tròn $(O; 4\\,\\text{cm})$ và đường thẳng $d$ cách $O$ một khoảng $6$ cm. Vị trí tương đối của $d$ và $(O)$ là","o":["không giao nhau","tiếp xúc nhau","cắt nhau tại hai điểm","cắt nhau tại một điểm"],"e":"Khoảng cách từ tâm đến đường thẳng $6 > R = 4$ nên đường thẳng và đường tròn không giao nhau."},{"t":"Vị trí tương đối","l":"B","q":"Đường thẳng $a$ và đường tròn $(O; R)$ có đúng một điểm chung. Khi đó","o":["$a$ tiếp xúc với đường tròn","$a$ không giao đường tròn","$a$ cắt đường tròn","$a$ đi qua tâm $O$"],"e":"Đường thẳng và đường tròn có đúng một điểm chung thì tiếp xúc nhau (khoảng cách từ tâm đến đường thẳng bằng bán kính). Cắt nhau thì có hai điểm chung; đường thẳng đi qua tâm luôn cắt đường tròn tại hai điểm."},{"t":"Vị trí tương đối","l":"H","q":"Cho hai đường tròn $(O; 7\\,\\text{cm})$ và $(O'; 2\\,\\text{cm})$ với $OO' = 3$ cm. Vị trí tương đối của hai đường tròn là","o":["đường tròn $(O)$ đựng đường tròn $(O')$","hai đường tròn cắt nhau","hai đường tròn tiếp xúc trong","hai đường tròn ở ngoài nhau"],"e":"$R - r = 7 - 2 = 5$ và $OO' = 3 < R - r$ nên đường tròn nhỏ nằm hoàn toàn trong đường tròn lớn: $(O)$ đựng $(O')$."},{"t":"Vị trí tương đối","l":"B","q":"Cho hai điểm $O$ và $A$ với $OA = 10$ cm. Điểm $A$ nằm bên ngoài đường tròn $(O; R)$ khi và chỉ khi","o":["$R < 10$ cm","$R = 10$ cm","$R > 10$ cm","$R \\ge 10$ cm"],"e":"$A$ nằm ngoài $(O; R)$ khi $OA > R$, tức $10 > R$ hay $R < 10$ cm."},{"t":"Tiếp tuyến","l":"H","q":"Cho đường tròn $(O; 3\\,\\text{cm})$ và điểm $M$ có $OM = 5$ cm. Kẻ tiếp tuyến $MA$ với $(O)$ ($A$ là tiếp điểm). Độ dài $MA$ bằng","o":["$4$ cm","$2$ cm","$8$ cm","$\\sqrt{34}$ cm"],"e":"Tam giác $OAM$ vuông tại $A$: $MA = \\sqrt{OM^{2} - OA^{2}} = \\sqrt{25 - 9} = 4$ (cm)."},{"t":"Tiếp tuyến","l":"H","q":"Cho đường tròn $(O; R)$, điểm $M$ nằm ngoài $(O)$ sao cho $OM = 2R$. Kẻ tiếp tuyến $MA$ ($A$ là tiếp điểm). Số đo góc $\\widehat{AMO}$ bằng","o":["$30^\\circ $","$60^\\circ $","$45^\\circ $","$90^\\circ $"],"e":"Tam giác $OAM$ vuông tại $A$ có $\\sin \\widehat{AMO} = \\dfrac{OA}{OM} = \\dfrac{1}{2}$ nên $\\widehat{AMO} = 30^\\circ $."},{"t":"Tiếp tuyến","l":"H","q":"Cho đường tròn $(O)$. Hai tiếp tuyến tại $A$ và $B$ cắt nhau tại $M$ và $\\widehat{AOB} = 120^\\circ $. Số đo góc $\\widehat{AMB}$ bằng","o":["$60^\\circ $","$120^\\circ $","$30^\\circ $","$90^\\circ $"],"e":"Tứ giác $OAMB$ có $\\widehat{OAM} = \\widehat{OBM} = 90^\\circ $ nên $\\widehat{AMB} = 360^\\circ  - 90^\\circ  - 90^\\circ  - 120^\\circ  = 60^\\circ $."},{"t":"Tiếp tuyến","l":"H","q":"Cho đường tròn $(O; R)$. Từ điểm $M$ nằm ngoài $(O)$ kẻ hai tiếp tuyến $MA, MB$ sao cho $OM = R\\sqrt{2}$. Số đo góc $\\widehat{AMB}$ bằng","o":["$90^\\circ $","$60^\\circ $","$45^\\circ $","$120^\\circ $"],"e":"$\\sin \\widehat{AMO} = \\dfrac{OA}{OM} = \\dfrac{1}{\\sqrt{2}}$ nên $\\widehat{AMO} = 45^\\circ $, suy ra $\\widehat{AMB} = 2 \\cdot  45^\\circ  = 90^\\circ $."},{"t":"Tiếp tuyến","l":"H","q":"Cho đường tròn $(O; R)$. Từ điểm $M$ nằm ngoài $(O)$ có $OM = 2R$, kẻ tiếp tuyến $MA$ ($A$ là tiếp điểm). Độ dài $MA$ bằng","o":["$R\\sqrt{3}$","$3R$","$R$","$R\\sqrt{5}$"],"e":"Tam giác $OAM$ vuông tại $A$: $MA = \\sqrt{OM^{2} - OA^{2}} = \\sqrt{4R^{2} - R^{2}} = R\\sqrt{3}$."}];
+    const TL = [{"name":"Đại số","types":[{"title":"Giải hệ phương trình bậc nhất hai ẩn","src":"Đề cương: Bài 1","steps":["Nhìn hệ số của $x$ (hoặc $y$): bằng nhau/đối nhau thì trừ/cộng hai phương trình; không thì nhân để làm hệ số ……","Khử một ẩn, được phương trình một ẩn: …… $=$ ……","Thế giá trị vừa tìm vào một phương trình để tìm ẩn còn lại.","Kết luận $(x;\\,y) = (\\dots;\\ \\dots)$ và thử lại vào cả hai phương trình.","Cẩn thận: khử xong mà còn $0 = $ số khác $0$ thì hệ ……"],"items":[{"q":"$\\begin{cases}2x - y = 5\\\\3x + y = 10\\end{cases}$","h":"Hệ số của $y$ là $-1$ và $1$ (đối nhau) nên cộng hai phương trình vế theo vế: $5x = \\dots$","a":"$(x;\\,y) = (3;\\ 1)$."},{"q":"$\\begin{cases}x - 3y = 2\\\\-2x + 5y = 1\\end{cases}$","h":"Nhân phương trình (1) với $2$ rồi cộng với (2) để khử $x$: $-6y + 5y = 4 + 1$.","a":"$(x;\\,y) = (-13;\\ -5)$."},{"q":"$\\begin{cases}2x + y = 4\\\\5x - 4y = 3\\end{cases}$","h":"Nhân (1) với $4$ rồi cộng (2): $8x + 5x = 16 + 3$, tức $13x = \\dots$","a":"$(x;\\,y) = \\left(\\dfrac{19}{13};\\ \\dfrac{14}{13}\\right)$."},{"q":"$\\begin{cases}4x + y = 2\\\\8x + 2y = 1\\end{cases}$","h":"Nhân (1) với $2$ được $8x + 2y = \\dots$ rồi so sánh với (2).","a":"Hệ vô nghiệm (cùng một biểu thức $8x + 2y$ không thể vừa bằng $4$ vừa bằng $1$)."}]},{"title":"Phương trình tích và đưa về phương trình tích","src":"Đề cương: Bài 2, 3","steps":["Đưa vế phải về $0$.","Phân tích vế trái thành tích: đặt nhân tử chung (hoặc nhận ra thừa số giống nhau như $x - 3$, $x - 6$).","$A\\cdot B = 0 \\Leftrightarrow A = 0$ hoặc $B = 0$.","Không chia hai vế cho một biểu thức chứa $x$ vì có thể làm ……… nghiệm."],"items":[{"q":"$(2x + 5)(1 - 3x) = 0$","h":"Cho từng thừa số bằng $0$: $2x + 5 = 0$ hoặc $1 - 3x = 0$.","a":"$x = -\\dfrac{5}{2}$ hoặc $x = \\dfrac{1}{3}$."},{"q":"$5x^{2} - 8x = 0$","h":"Đặt nhân tử chung: $x(5x - \\dots) = 0$.","a":"$x = 0$ hoặc $x = \\dfrac{8}{5}$."},{"q":"$2x(x - 3) = x - 3$","h":"Chuyển vế: $2x(x - 3) - (x - 3) = 0$, đặt $(x - 3)$ làm nhân tử chung.","a":"$(x - 3)(2x - 1) = 0 \\Rightarrow x = 3$ hoặc $x = \\dfrac{1}{2}$."},{"q":"$5x(x - 6) - 2x + 12 = 0$","h":"Để ý $-2x + 12 = -2(x - 6)$.","a":"$(x - 6)(5x - 2) = 0 \\Rightarrow x = 6$ hoặc $x = \\dfrac{2}{5}$."}]},{"title":"Phương trình chứa ẩn ở mẫu","src":"Đề cương: Bài 4, 5","steps":["Tìm ĐKXĐ: các mẫu …… $0$ (nhớ phân tích mẫu thành nhân tử).","Quy đồng, khử mẫu để được phương trình không còn mẫu.","Giải phương trình vừa nhận được.","Đối chiếu ĐKXĐ: nghiệm nào làm mẫu bằng $0$ thì ……"],"items":[{"q":"$\\dfrac{x + 2}{x - 2} - \\dfrac{5}{x} = \\dfrac{8}{x^{2} - 2x}$","h":"ĐKXĐ: $x \\ne 0,\\ x \\ne 2$. Nhân hai vế với $x(x - 2)$: $x(x + 2) - 5(x - 2) = 8$.","a":"$x^{2} - 3x + 2 = 0 \\Rightarrow x = 1$ hoặc $x = 2$ (loại vì $x \\ne 2$). Vậy $S = \\{1\\}$."},{"q":"$\\dfrac{x - 7}{x} = \\dfrac{49}{x(x - 7)} + \\dfrac{3x}{x - 7}$","h":"ĐKXĐ: $x \\ne 0,\\ x \\ne 7$. Nhân hai vế với $x(x - 7)$: $(x - 7)^{2} = 49 + 3x^{2}$.","a":"$2x^{2} + 14x = 0 \\Rightarrow x = 0$ (loại) hoặc $x = -7$. Vậy $S = \\{-7\\}$."},{"q":"$\\dfrac{2}{x - 3} + \\dfrac{3}{x + 3} = \\dfrac{3x + 5}{x^{2} - 9}$","h":"ĐKXĐ: $x \\ne \\pm 3$. Khử mẫu: $2(x + 3) + 3(x - 3) = 3x + 5$.","a":"$5x - 3 = 3x + 5 \\Rightarrow x = 4$ (thỏa ĐKXĐ). Vậy $S = \\{4\\}$."},{"q":"$\\dfrac{x - 1}{x - 2} + \\dfrac{5}{x + 2} = \\dfrac{-12}{x^{2} - 4}$","h":"ĐKXĐ: $x \\ne \\pm 2$. Khử mẫu: $(x - 1)(x + 2) + 5(x - 2) = -12$.","a":"$x^{2} + 6x = 0 \\Rightarrow x = 0$ hoặc $x = -6$, cả hai thỏa ĐKXĐ. Vậy $S = \\{-6;\\ 0\\}$."}]},{"title":"Bất phương trình bậc nhất một ẩn","src":"Đề cương: Bài 6, 7","steps":["Phá ngoặc (hoặc quy đồng rồi nhân hai vế với mẫu chung dương).","Chuyển các hạng tử chứa $x$ sang một vế, số sang vế kia.","Chia hai vế cho hệ số của $x$: nếu hệ số ………  thì phải đổi chiều bất đẳng thức.","Kết luận nghiệm dạng $x < \\dots$ hoặc $x \\ge \\dots$"],"items":[{"q":"$10x + 1 > 3(5x + 2)$","h":"Phá ngoặc: $10x + 1 > 15x + 6$, chuyển vế: $-5x > \\dots$","a":"$x < -1$."},{"q":"$4x - 8 \\ge 3(3x - 2) + 4 - 2x$","h":"Vế phải $= 9x - 6 + 4 - 2x = 7x - 2$. Suy ra $-3x \\ge 6$.","a":"$x \\le -2$."},{"q":"$\\dfrac{2x - 3}{2} > \\dfrac{8x - 11}{6}$","h":"Nhân hai vế với $6$: $3(2x - 3) > 8x - 11$.","a":"$6x - 9 > 8x - 11 \\Rightarrow x < 1$."},{"q":"$\\dfrac{x - 2}{3} - \\dfrac{x + 1}{4} \\le \\dfrac{x - 2}{6}$","h":"Nhân hai vế với $12$: $4(x - 2) - 3(x + 1) \\le 2(x - 2)$.","a":"$x - 11 \\le 2x - 4 \\Rightarrow x \\ge -7$."}]},{"title":"Bài toán thực tế dùng bất phương trình","src":"Đề cương: Bài 8, 9; đề tham khảo Bài 2c","steps":["Gọi ẩn (kèm đơn vị) và đặt điều kiện.","Biểu thị đại lượng cần so sánh bằng ẩn: …… $\\ge$ (hoặc $\\le$) ……","Giải bất phương trình, chọn kết quả phù hợp thực tế (số nguyên, số tự nhiên…)."],"items":[{"q":"Ngân hàng áp dụng lãi suất gửi tiết kiệm kì hạn 1 tháng là $0{,}4\\%$. Muốn có tiền lãi hàng tháng ít nhất $3$ triệu đồng thì số tiền gửi ít nhất là bao nhiêu?","h":"Gọi $x$ (triệu đồng) là số tiền gửi. Lãi một tháng là $0{,}004x$; cần $0{,}004x \\ge \\dots$","a":"$x \\ge 750$: số tiền gửi ít nhất là $750$ triệu đồng."},{"q":"Một hãng taxi có giá mở cửa $15$ nghìn đồng và $12$ nghìn đồng cho mỗi kilômét tiếp theo. Với $100$ nghìn đồng, khách đi được tối đa bao nhiêu kilômét?","h":"Gọi $x$ (km) là quãng đường: chi phí là $15 + 12x \\le 100$.","a":"$x \\le \\dfrac{85}{12} \\approx 7{,}08$: đi được tối đa khoảng $7$ km."},{"q":"Rạp chiếu phim bán $150$ vé, giá vé người lớn $80\\,000$ đồng, trẻ em $50\\,000$ đồng. Để doanh thu đạt ít nhất $10$ triệu đồng thì phải bán ít nhất bao nhiêu vé người lớn?","h":"Gọi $x$ là số vé người lớn, số vé trẻ em là $150 - x$: $80\\,000x + 50\\,000(150 - x) \\ge 10\\,000\\,000$.","a":"$30\\,000x \\ge 2\\,500\\,000 \\Rightarrow x \\ge 83{,}3$: ít nhất $84$ vé người lớn."}]},{"title":"Giải bài toán bằng cách lập hệ phương trình","src":"Đề cương: Bài 10–18; đề tham khảo Bài 2","steps":["Chọn hai ẩn $x, y$ (có đơn vị), đặt điều kiện.","Lập phương trình (1) từ điều kiện thứ nhất: ……","Lập phương trình (2) từ điều kiện thứ hai: ……","Giải hệ, đối chiếu điều kiện, kết luận bằng lời."],"items":[{"q":"Hình chữ nhật có chu vi $48$ m. Nếu tăng chiều rộng thêm $2$ m và chiều dài thêm $3$ m thì diện tích tăng thêm $64$ m². Tính các cạnh ban đầu.","h":"Gọi $x, y$ (m) là chiều dài, chiều rộng. (1) $x + y = \\dots$ (nửa chu vi). (2) $(x + 3)(y + 2) - xy = 64 \\Rightarrow 2x + 3y = \\dots$","a":"Chiều dài $14$ m, chiều rộng $10$ m."},{"q":"Hai người thợ cùng xây một bức tường thì xong trong $3$ giờ $45$ phút. Họ làm chung $3$ giờ thì người thứ nhất đi làm việc khác, người thứ hai xây nốt phần còn lại trong $2$ giờ nữa. Hỏi làm một mình thì mỗi người xây xong bức tường trong bao lâu?","h":"Gọi $x, y$ (giờ) là thời gian người 1, người 2 làm một mình. Mỗi giờ họ làm được $\\dfrac{1}{x}$ và $\\dfrac{1}{y}$ bức tường. (1) $\\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{4}{15}$. (2) $3\\cdot\\dfrac{4}{15} + 2\\cdot\\dfrac{1}{y} = 1$.","a":"$y = 10$, $x = 6$: người thứ nhất $6$ giờ, người thứ hai $10$ giờ."},{"q":"Tháng thứ nhất hai tổ sản xuất được $500$ sản phẩm. Sang tháng thứ hai, tổ 1 vượt mức $10\\%$, tổ 2 vượt mức $15\\%$ nên cả hai tổ làm được $564$ sản phẩm. Hỏi tháng thứ nhất mỗi tổ làm được bao nhiêu sản phẩm?","h":"Gọi $x, y$ là số sản phẩm tháng đầu của tổ 1, tổ 2. (1) $x + y = 500$. (2) $1{,}1x + 1{,}15y = 564$.","a":"Tổ 1: $220$ sản phẩm; tổ 2: $280$ sản phẩm."},{"q":"Chị A mua $4$ áo sơ mi và $3$ quần tây hết $2{,}4$ triệu đồng. Chị B mua $3$ áo sơ mi và $1$ quần tây hết $1{,}15$ triệu đồng. Tìm giá mỗi chiếc áo, mỗi chiếc quần.","h":"Gọi $x, y$ (triệu đồng) là giá một áo, một quần. (1) $4x + 3y = 2{,}4$. (2) $3x + y = 1{,}15$.","a":"Áo sơ mi $210\\,000$ đồng; quần tây $520\\,000$ đồng."},{"q":"Một rạp chiếu phim bán $120$ vé trong một suất chiếu, thu $7\\,500\\,000$ đồng. Giá vé người lớn $80\\,000$ đồng, vé trẻ em $50\\,000$ đồng. Hỏi đã bán bao nhiêu vé mỗi loại?","h":"Gọi $x, y$ là số vé người lớn, trẻ em. (1) $x + y = 120$. (2) $80\\,000x + 50\\,000y = 7\\,500\\,000$, rút gọn $8x + 5y = \\dots$","a":"$x = 50$ vé người lớn, $y = 70$ vé trẻ em."}]},{"title":"Điều kiện xác định và hằng đẳng thức $\\sqrt{A^{2}} = |A|$","src":"Đề cương: Bài 20, 21, 23, 24","steps":["$\\sqrt{A}$ có nghĩa khi $A \\ge$ ……","$\\sqrt{A^{2}} = |A|$: $A \\ge 0$ thì bằng ……; $A < 0$ thì bằng ……","So sánh hai số để biết biểu thức trong dấu giá trị tuyệt đối âm hay dương (ví dụ $3$ và $\\sqrt{11}$).","Biểu thức dạng $a + b + 2\\sqrt{ab}$ nằm trong căn thì viết thành bình phương $(\\sqrt{a} + \\sqrt{b})^{2}$."],"items":[{"q":"Tìm điều kiện xác định của $\\sqrt{4 - 2x}$.","h":"Cần $4 - 2x \\ge 0$.","a":"$x \\le 2$."},{"q":"Tìm điều kiện xác định của $\\sqrt{-3a - 4}$.","h":"Cần $-3a - 4 \\ge 0$; chia cho $-3$ nhớ đổi chiều.","a":"$a \\le -\\dfrac{4}{3}$."},{"q":"Rút gọn $\\sqrt{(3 - \\sqrt{11})^{2}}$.","h":"$3 = \\sqrt{9} < \\sqrt{11}$ nên $3 - \\sqrt{11}$ là số ……","a":"$|3 - \\sqrt{11}| = \\sqrt{11} - 3$."},{"q":"Rút gọn $\\sqrt{(3 + \\sqrt{2})^{2}} - \\sqrt{(1 - \\sqrt{2})^{2}}$.","h":"$3 + \\sqrt{2} > 0$ còn $1 - \\sqrt{2} < 0$.","a":"$(3 + \\sqrt{2}) - (\\sqrt{2} - 1) = 4$."},{"q":"Rút gọn $\\sqrt{(3 - \\sqrt{10})^{2}} - \\sqrt{(\\sqrt{10} - 5)^{2}}$.","h":"$\\sqrt{10} \\approx 3{,}16$ nên $3 - \\sqrt{10} < 0$ và $\\sqrt{10} - 5 < 0$.","a":"$(\\sqrt{10} - 3) - (5 - \\sqrt{10}) = 2\\sqrt{10} - 8$."},{"q":"Rút gọn $\\sqrt{(4 - 3\\sqrt{2})^{2}} - \\sqrt{11 + 6\\sqrt{2}}$.","h":"$11 + 6\\sqrt{2} = (3 + \\sqrt{2})^{2}$; còn $3\\sqrt{2} = \\sqrt{18} > 4$.","a":"$(3\\sqrt{2} - 4) - (3 + \\sqrt{2}) = 2\\sqrt{2} - 7$."}]},{"title":"Căn bậc ba và đưa thừa số ra ngoài dấu căn","src":"Đề cương: Bài 22, 25","steps":["Phân tích số dưới căn thành tích có một thừa số là số chính phương (hoặc lập phương): $\\sqrt{45} = \\sqrt{9\\cdot 5} = \\dots$","Đưa thừa số ra ngoài dấu căn: $\\sqrt{a^{2}b} = a\\sqrt{b}$, $\\sqrt[3]{a^{3}b} = a\\sqrt[3]{b}$.","Cộng/trừ các căn đồng dạng (cùng phần căn)."],"items":[{"q":"$\\sqrt[3]{27} - \\sqrt[3]{8} - \\sqrt[3]{125}$","h":"$3 - 2 - \\dots$","a":"$-4$."},{"q":"$\\sqrt[3]{162} - \\sqrt[3]{48} - \\sqrt[3]{6}$","h":"$162 = 27\\cdot 6$, $48 = 8\\cdot 6$.","a":"$3\\sqrt[3]{6} - 2\\sqrt[3]{6} - \\sqrt[3]{6} = 0$."},{"q":"$\\sqrt[3]{40} - \\sqrt[3]{5} + 3\\sqrt[3]{-27}$","h":"$\\sqrt[3]{40} = 2\\sqrt[3]{5}$; $\\sqrt[3]{-27} = -3$.","a":"$\\sqrt[3]{5} - 9$."},{"q":"$\\sqrt{45} + \\sqrt{20} - \\sqrt{180}$","h":"$\\sqrt{45} = 3\\sqrt{5}$, $\\sqrt{20} = 2\\sqrt{5}$, $\\sqrt{180} = \\dots$","a":"$-\\sqrt{5}$."},{"q":"$\\sqrt{32} - 2\\sqrt{18} + 4\\sqrt{50}$","h":"$\\sqrt{32} = 4\\sqrt{2}$, $\\sqrt{18} = 3\\sqrt{2}$, $\\sqrt{50} = 5\\sqrt{2}$.","a":"$4\\sqrt{2} - 6\\sqrt{2} + 20\\sqrt{2} = 18\\sqrt{2}$."},{"q":"$2\\sqrt{32} - 3\\sqrt{98} - 6\\sqrt{200}$","h":"$\\sqrt{32} = 4\\sqrt{2}$, $\\sqrt{98} = 7\\sqrt{2}$, $\\sqrt{200} = 10\\sqrt{2}$.","a":"$8\\sqrt{2} - 21\\sqrt{2} - 60\\sqrt{2} = -73\\sqrt{2}$."}]},{"title":"Trục căn thức ở mẫu và rút gọn biểu thức số","src":"Đề cương: Bài 26, 27","steps":["Mẫu có một căn $\\sqrt{b}$: nhân tử và mẫu với ……","Mẫu có dạng $\\sqrt{a} \\pm \\sqrt{b}$: nhân tử và mẫu với biểu thức liên hợp, mẫu thành $a - b$.","Gặp $\\sqrt{(a - b)^{2}}$ thì xét dấu $a - b$ rồi bỏ căn; thử phân tích tử thành nhân tử để rút gọn."],"items":[{"q":"Trục căn thức ở mẫu: $\\dfrac{5}{2\\sqrt{3}}$","h":"Nhân tử và mẫu với $\\sqrt{3}$.","a":"$\\dfrac{5\\sqrt{3}}{6}$."},{"q":"Trục căn thức ở mẫu: $\\dfrac{2}{\\sqrt{3} - 1}$","h":"Nhân với $\\sqrt{3} + 1$; mẫu $= 3 - 1$.","a":"$\\sqrt{3} + 1$."},{"q":"Trục căn thức ở mẫu: $\\dfrac{3\\sqrt{2}}{\\sqrt{5} + 3}$","h":"Nhân với $3 - \\sqrt{5}$; mẫu $= 9 - 5 = 4$.","a":"$\\dfrac{3\\sqrt{2}(3 - \\sqrt{5})}{4} = \\dfrac{9\\sqrt{2} - 3\\sqrt{10}}{4}$."},{"q":"Rút gọn $A = \\dfrac{1}{\\sqrt{3} - 1} - \\dfrac{1}{\\sqrt{3} + 1}$","h":"Quy đồng, mẫu chung $(\\sqrt{3} - 1)(\\sqrt{3} + 1) = 2$.","a":"$A = \\dfrac{2}{2} = 1$."},{"q":"Rút gọn $A = \\dfrac{4}{\\sqrt{5} + \\sqrt{3}} - \\sqrt{20}$","h":"Trục căn: $\\dfrac{4}{\\sqrt{5} + \\sqrt{3}} = 2(\\sqrt{5} - \\sqrt{3})$; $\\sqrt{20} = 2\\sqrt{5}$.","a":"$A = -2\\sqrt{3}$."},{"q":"Rút gọn $A = \\sqrt{5} - \\dfrac{8}{\\sqrt{5} + 1} + \\dfrac{2\\sqrt{5} - 5}{2 - \\sqrt{5}}$","h":"$2\\sqrt{5} - 5 = \\sqrt{5}(2 - \\sqrt{5})$ nên phân số cuối $= \\sqrt{5}$; $\\dfrac{8}{\\sqrt{5} + 1} = 2(\\sqrt{5} - 1)$.","a":"$A = \\sqrt{5} - 2\\sqrt{5} + 2 + \\sqrt{5} = 2$."},{"q":"Rút gọn $A = \\dfrac{5 + 2\\sqrt{5}}{\\sqrt{5}} + \\sqrt{(3 - \\sqrt{5})^{2}}$","h":"$\\dfrac{5 + 2\\sqrt{5}}{\\sqrt{5}} = \\sqrt{5} + 2$; $3 > \\sqrt{5}$.","a":"$A = \\sqrt{5} + 2 + 3 - \\sqrt{5} = 5$."}]},{"title":"Rút gọn biểu thức chứa biến (căn thức)","src":"Đề cương: Bài 28–34; đề tham khảo Bài 3","steps":["Đặt $t = \\sqrt{x}$ để nhìn thấy các hằng đẳng thức: $x - 9 = (t - 3)(t + 3)$, $x + 2\\sqrt{x} + 1 = (t + 1)^{2}$…","Phân tích tử và mẫu thành nhân tử, đổi dấu $(a - b) = -(b - a)$ khi cần.","Quy đồng, rút gọn. Phép chia: nhân với nghịch đảo.","Tính giá trị: kiểm tra giá trị $x$ thỏa ĐKXĐ rồi thay vào biểu thức đã rút gọn."],"items":[{"q":"Cho $P = \\dfrac{x - 9}{\\sqrt{x} + 3} + \\sqrt{x} + 2$ ($x \\ge 0$). a) Rút gọn $P$. b) Tính $P$ khi $x = 4$.","h":"$x - 9 = (\\sqrt{x} - 3)(\\sqrt{x} + 3)$ nên phân số đầu $= \\dots$","a":"a) $P = 2\\sqrt{x} - 1$. b) $x = 4 \\Rightarrow P = 3$."},{"q":"Rút gọn $A = \\dfrac{x - 4}{2 - \\sqrt{x}} + \\dfrac{x + 6\\sqrt{x} + 9}{3 + \\sqrt{x}}$ ($x \\ge 0,\\ x \\ne 4$).","h":"$x - 4 = -(2 - \\sqrt{x})(2 + \\sqrt{x})$ và $x + 6\\sqrt{x} + 9 = (\\sqrt{x} + 3)^{2}$.","a":"$A = -(2 + \\sqrt{x}) + (\\sqrt{x} + 3) = 1$."},{"q":"Cho $T = \\left(\\dfrac{\\sqrt{x}}{1 - \\sqrt{x}} + \\dfrac{\\sqrt{x}}{x - 1}\\right) : \\dfrac{\\sqrt{x}}{x - 1}$ ($x > 0,\\ x \\ne 1$). a) Rút gọn $T$. b) Tính $T$ khi $x = 100$.","h":"Mẫu chung trong ngoặc là $x - 1$; $\\dfrac{\\sqrt{x}}{1 - \\sqrt{x}} = \\dfrac{-\\sqrt{x}(\\sqrt{x} + 1)}{x - 1}$.","a":"a) Trong ngoặc $= \\dfrac{-x}{x - 1}$ nên $T = -\\sqrt{x}$. b) $T(100) = -10$."},{"q":"Rút gọn $C = \\left(\\dfrac{1}{x - 4} - \\dfrac{1}{x + 4\\sqrt{x} + 4}\\right) : \\dfrac{\\sqrt{x}}{x + 2\\sqrt{x}}$ ($x > 0,\\ x \\ne 4$).","h":"$x + 4\\sqrt{x} + 4 = (\\sqrt{x} + 2)^{2}$ và $x + 2\\sqrt{x} = \\sqrt{x}(\\sqrt{x} + 2)$.","a":"$C = \\dfrac{4}{x - 4}$."},{"q":"Cho $A = \\left(\\dfrac{2x + 1}{x\\sqrt{x} - 1} - \\dfrac{\\sqrt{x}}{x + \\sqrt{x} + 1}\\right)\\left(\\dfrac{x\\sqrt{x} + 1}{\\sqrt{x} + 1} - \\sqrt{x}\\right)$ ($x \\ge 0,\\ x \\ne 1$). a) Rút gọn $A$. b) Tìm $x$ để $A = 9$.","h":"$x\\sqrt{x} - 1 = (\\sqrt{x} - 1)(x + \\sqrt{x} + 1)$ và $x\\sqrt{x} + 1 = (\\sqrt{x} + 1)(x - \\sqrt{x} + 1)$.","a":"a) Ngoặc thứ nhất $= \\dfrac{1}{\\sqrt{x} - 1}$, ngoặc thứ hai $= (\\sqrt{x} - 1)^{2}$ nên $A = \\sqrt{x} - 1$. b) $\\sqrt{x} - 1 = 9 \\Rightarrow x = 100$."},{"q":"Cho $A = \\dfrac{1}{\\sqrt{x} + 1} + \\dfrac{x}{\\sqrt{x} - x}$ ($x > 0,\\ x \\ne 1$). a) Rút gọn $A$. b) Tính $A$ khi $x = \\dfrac{1}{\\sqrt{2}}$.","h":"$\\sqrt{x} - x = \\sqrt{x}(1 - \\sqrt{x})$ nên $\\dfrac{x}{\\sqrt{x} - x} = \\dfrac{\\sqrt{x}}{1 - \\sqrt{x}}$.","a":"a) $A = \\dfrac{1 + x}{1 - x}$. b) $A = \\dfrac{\\sqrt{2} + 1}{\\sqrt{2} - 1} = (\\sqrt{2} + 1)^{2} = 3 + 2\\sqrt{2}$. (Điều kiện đúng phải có $x > 0$ vì $\\sqrt{x} - x$ ở mẫu.)"},{"q":"Cho $P = \\left(\\dfrac{1}{\\sqrt{x} + 1} - \\dfrac{1}{x + \\sqrt{x}}\\right) : \\dfrac{\\sqrt{x} - 1}{x}$ ($x > 0,\\ x \\ne 1$). a) Rút gọn $P$. b) Tìm $x$ để $P = \\dfrac{2}{3}$. c) Tìm $x$ để $P < \\dfrac{1}{2}$.","h":"$x + \\sqrt{x} = \\sqrt{x}(\\sqrt{x} + 1)$. Trong ngoặc: $\\dfrac{\\sqrt{x} - 1}{\\sqrt{x}(\\sqrt{x} + 1)}$; chia cho $\\dfrac{\\sqrt{x} - 1}{x}$ là nhân với $\\dfrac{x}{\\sqrt{x} - 1}$.","a":"a) $P = \\dfrac{\\sqrt{x}}{\\sqrt{x} + 1}$. b) $3\\sqrt{x} = 2\\sqrt{x} + 2 \\Rightarrow x = 4$. c) $P - \\dfrac{1}{2} = \\dfrac{\\sqrt{x} - 1}{2(\\sqrt{x} + 1)} < 0 \\Rightarrow \\sqrt{x} < 1$, kết hợp ĐKXĐ: $0 < x < 1$."}]}]},{"name":"Hình học","types":[{"title":"Tỉ số lượng giác của hai góc phụ nhau","src":"Đề cương: Hình học Bài 1, 2","steps":["Hai góc phụ nhau ($\\alpha + \\beta = 90^\\circ$): $\\sin\\alpha = \\cos\\beta$, $\\tan\\alpha = \\cot\\beta$.","Tìm các cặp góc có tổng $90^\\circ$ trong biểu thức rồi thay cho nhau.","Nhớ $\\sin^{2}\\alpha + \\cos^{2}\\alpha = 1$ và $\\tan\\alpha\\cdot\\cot\\alpha = 1$."],"items":[{"q":"$\\tan 76^\\circ - \\cot 14^\\circ$","h":"$76^\\circ + 14^\\circ = \\dots$","a":"$0$."},{"q":"$\\sin 33^\\circ - \\cos 57^\\circ$","h":"$33^\\circ + 57^\\circ = 90^\\circ$.","a":"$0$."},{"q":"$M = \\sin 10^\\circ\\cos 80^\\circ + \\cos 10^\\circ\\sin 80^\\circ$","h":"$\\cos 80^\\circ = \\sin 10^\\circ$ và $\\sin 80^\\circ = \\cos 10^\\circ$.","a":"$M = \\sin^{2}10^\\circ + \\cos^{2}10^\\circ = 1$."},{"q":"$N = \\dfrac{\\sin 58^\\circ}{\\cos 32^\\circ} - \\cos 60^\\circ + \\tan 37^\\circ\\tan 53^\\circ + \\sin 30^\\circ$","h":"$\\dfrac{\\sin 58^\\circ}{\\cos 32^\\circ} = 1$; $\\tan 37^\\circ\\tan 53^\\circ = \\tan 37^\\circ\\cot 37^\\circ = 1$; $\\cos 60^\\circ = \\sin 30^\\circ = \\dfrac{1}{2}$.","a":"$N = 1 - \\dfrac{1}{2} + 1 + \\dfrac{1}{2} = 2$."}]},{"title":"Giải tam giác vuông và bài toán thực tế","src":"Đề cương: Hình học Bài 4–9; đề tham khảo Bài 4","steps":["Vẽ tam giác vuông, ghi số liệu, xác định cạnh huyền, cạnh đối, cạnh kề của góc đã biết.","Chọn tỉ số lượng giác nối được hai đại lượng: $\\sin = \\dfrac{\\text{đối}}{\\text{huyền}}$, $\\cos = \\dfrac{\\text{kề}}{\\text{huyền}}$, $\\tan = \\dfrac{\\text{đối}}{\\text{kề}}$.","Tính, làm tròn theo yêu cầu đề (số đo góc làm tròn đến độ)."],"items":[{"q":"Tam giác $ABC$ vuông tại $A$ có $BC = 10$ m, $\\widehat{B} = 65^\\circ$. Giải tam giác $ABC$ (độ dài làm tròn đến $0{,}1$ m).","h":"$\\widehat{C} = 90^\\circ - \\dots$; $AB = BC\\cdot\\cos B$; $AC = BC\\cdot\\sin B$.","a":"$\\widehat{C} = 25^\\circ$, $AB \\approx 4{,}2$ m, $AC \\approx 9{,}1$ m."},{"q":"Tam giác $ABC$ vuông tại $A$ có $AB = 21$ cm, $AC = 28$ cm. Giải tam giác $ABC$ (góc làm tròn đến độ).","h":"$BC = \\sqrt{AB^{2} + AC^{2}}$; $\\tan B = \\dfrac{AC}{AB}$.","a":"$BC = 35$ cm, $\\tan B = \\dfrac{4}{3} \\Rightarrow \\widehat{B} \\approx 53^\\circ$, $\\widehat{C} \\approx 37^\\circ$."},{"q":"Thang dài $3{,}5$ m, để an toàn phải đặt thang tạo với mặt đất góc $70^\\circ$. Chân thang cách chân tường bao nhiêu (làm tròn đến dm)?","h":"Chân thang cách tường là cạnh kề góc $70^\\circ$, thang là cạnh huyền: $3{,}5\\cdot\\cos 70^\\circ$.","a":"$\\approx 1{,}2$ m."},{"q":"Cầu thang có độ dốc $36^\\circ$ so với phương ngang, chiều cao từ sàn tới trần là $3{,}6$ m. Tính chiều dài mặt cầu thang $AB$ (làm tròn đến hàng đơn vị).","h":"Chiều cao là cạnh đối góc $36^\\circ$, $AB$ là cạnh huyền: $AB = \\dfrac{3{,}6}{\\sin 36^\\circ}$.","a":"$AB \\approx 6$ m."},{"q":"Tượng đài cao $10$ m, bóng trên mặt đất dài $8$ m. Tia nắng mặt trời tạo với mặt đất góc bao nhiêu (làm tròn đến độ)?","h":"$\\tan\\alpha = \\dfrac{\\text{cao}}{\\text{bóng}} = \\dfrac{10}{8}$.","a":"$\\alpha \\approx 51^\\circ$."},{"q":"Từ đỉnh $A$ của tòa nhà cao $AB = 40$ m (vuông góc với mặt đất) nhìn thấy điểm $C$ trên mặt đất sao cho $\\widehat{ACB} = 28^\\circ$. Tính $BC$ và $AC$ (làm tròn đến $0{,}1$ m).","h":"Tam giác $ABC$ vuông tại $B$: $BC = \\dfrac{AB}{\\tan 28^\\circ}$, $AC = \\dfrac{AB}{\\sin 28^\\circ}$.","a":"$BC \\approx 75{,}2$ m; $AC \\approx 85{,}2$ m."}]},{"title":"Độ dài cung, diện tích hình quạt, hình vành khuyên","src":"Đề cương: Đường tròn Bài 2–5","steps":["Độ dài cung $n^\\circ$: $l = \\dfrac{\\pi R n}{180}$. Diện tích hình quạt: $S = \\dfrac{\\pi R^{2} n}{360}$.","Hình vành khuyên: $S = \\pi(R^{2} - r^{2})$.","Bài có tiếp tuyến: dùng tam giác vuông $OAM$ ($\\widehat{OAM} = 90^\\circ$) để tìm số đo góc ở tâm."],"items":[{"q":"Hình quạt có bán kính $2$ dm, góc ở tâm $150^\\circ$. a) Tính diện tích hình quạt. b) Tính độ dài cung tương ứng.","h":"a) $S = \\dfrac{\\pi\\cdot 2^{2}\\cdot 150}{360}$. b) $l = \\dfrac{\\pi\\cdot 2\\cdot 150}{180}$.","a":"a) $S = \\dfrac{5\\pi}{3} \\approx 5{,}2$ dm². b) $l = \\dfrac{5\\pi}{3} \\approx 5{,}2$ dm."},{"q":"Mảnh vải có dạng một phần tư hình vành khuyên giới hạn bởi hai đường tròn đồng tâm bán kính $3$ dm và $5$ dm. Tính diện tích mảnh vải (làm tròn đến hàng phần mười).","h":"$S = \\dfrac{1}{4}\\pi(5^{2} - 3^{2})$.","a":"$S = 4\\pi \\approx 12{,}6$ dm²."},{"q":"Tính diện tích hình vành khăn tạo bởi hai đường tròn đồng tâm có bán kính $R_1 = 10{,}5$ cm và $R_2 = 7{,}8$ cm.","h":"$S = \\pi(10{,}5^{2} - 7{,}8^{2}) = \\pi(\\dots - \\dots)$.","a":"$S = 49{,}41\\pi \\approx 155{,}2$ cm²."},{"q":"Cho đường tròn $(O; R)$ và điểm $M$ với $OM = 2R$. Từ $M$ kẻ các tiếp tuyến $MA$, $MB$ ($A$, $B$ là tiếp điểm). a) Tính độ dài cung nhỏ $AB$. b) Tính diện tích phần giới hạn bởi $MA$, $MB$ và cung nhỏ $AB$.","h":"Tam giác $OAM$ vuông tại $A$: $\\cos\\widehat{AOM} = \\dfrac{OA}{OM} = \\dfrac{1}{2} \\Rightarrow \\widehat{AOM} = 60^\\circ \\Rightarrow \\widehat{AOB} = \\dots$; $MA = \\sqrt{OM^{2} - R^{2}}$. Phần cần tính $=$ diện tích tứ giác $OAMB$ trừ diện tích hình quạt $AOB$.","a":"a) $\\widehat{AOB} = 120^\\circ$, độ dài cung nhỏ $AB$ là $\\dfrac{2\\pi R}{3}$. b) Diện tích tứ giác $OAMB$ là $2\\cdot\\dfrac{1}{2}\\cdot R\\cdot R\\sqrt{3} = R^{2}\\sqrt{3}$; diện tích hình quạt $AOB$ là $\\dfrac{\\pi R^{2}}{3}$; diện tích cần tìm là $R^{2}\\left(\\sqrt{3} - \\dfrac{\\pi}{3}\\right)$."}]},{"title":"Chứng minh hình học với tiếp tuyến của đường tròn","src":"Đề cương: Đường tròn Bài 6, 7, 8, 16; đề tham khảo Bài 5","steps":["Vẽ hình thật chính xác, ghi các góc vuông tại tiếp điểm, các cặp đoạn bằng nhau.","Tính chất hai tiếp tuyến cắt nhau tại $M$: $MA = MB$ và $MO$ là phân giác của $\\widehat{AMB}$ (đồng thời $\\widehat{AOM} = \\widehat{BOM}$).","Bán kính $OA = OB$ và $MA = MB$ $\\Rightarrow$ $OM$ là đường ……… của $AB$.","Muốn chứng minh vuông góc hoặc song song, tìm góc nội tiếp chắn nửa đường tròn ($= 90^\\circ$)."],"items":[{"q":"(Bài 7) Cho đường tròn $(O)$ và điểm $A$ nằm ngoài, kẻ hai tiếp tuyến $AM$, $AN$ ($M$, $N$ là tiếp điểm). a) Chứng minh $OA \\perp MN$. b) Vẽ đường kính $NOC$. Chứng minh $MC \\parallel AO$. c) Cho $OM = 3$ cm, $OA = 5$ cm. Tính các cạnh của $\\triangle AMN$.","h":"a) $AM = AN$ và $OM = ON$ nên $OA$ là …… của $MN$. b) $\\widehat{NMC}$ là góc nội tiếp chắn ……… nên $NM \\perp MC$; kết hợp với a) suy ra $MC \\parallel AO$. c) $AM = \\sqrt{OA^{2} - OM^{2}}$; gọi $H = OA \\cap MN$, dùng $MH\\cdot OA = OM\\cdot AM$.","a":"a) $OA$ là đường trung trực của $MN$. b) $MC \\perp MN$, $AO \\perp MN$ nên $MC \\parallel AO$. c) $AM = AN = 4$ cm; $MH = \\dfrac{3\\cdot 4}{5} = \\dfrac{12}{5}$ nên $MN = \\dfrac{24}{5} = 4{,}8$ cm."},{"q":"(Bài 8) Cho nửa đường tròn $(O)$ đường kính $AB$. Về cùng phía với nửa đường tròn vẽ hai tia $Ax$, $By$ vuông góc với $AB$. $M$ là điểm bất kì trên tia $Ax$; qua $M$ kẻ tiếp tuyến với nửa đường tròn, cắt $By$ tại $N$. a) Tính $\\widehat{MON}$. b) Chứng minh $MN = AM + BN$. c) Chứng minh $AM\\cdot BN = R^{2}$.","h":"Gọi $C$ là tiếp điểm của $MN$. a) $OM$ là phân giác của $\\widehat{AOC}$, $ON$ là phân giác của $\\widehat{COB}$, mà $\\widehat{AOC} + \\widehat{COB} = 180^\\circ$. b) $MC = MA$ và $NC = NB$ (hai tiếp tuyến cắt nhau). c) Tam giác $MON$ vuông tại $O$ có đường cao $OC$: $OC^{2} = MC\\cdot NC$.","a":"a) $\\widehat{MON} = \\dfrac{1}{2}\\cdot 180^\\circ = 90^\\circ$. b) $MN = MC + CN = AM + BN$. c) $AM\\cdot BN = MC\\cdot CN = OC^{2} = R^{2}$."},{"q":"(Bài 6) Cho $SA$, $SB$ là hai tiếp tuyến cắt nhau của $(O)$ ($A$, $B$ là tiếp điểm). $M$ là điểm tùy ý trên cung nhỏ $AB$; tiếp tuyến của $(O)$ tại $M$ cắt $SA$ tại $E$, cắt $SB$ tại $F$. a) Chứng minh chu vi $\\triangle SEF$ bằng $SA + SB$. b) Giả sử $M$ là giao điểm của đoạn $SO$ với $(O)$. Chứng minh $SE = SF$.","h":"a) Hai tiếp tuyến cắt nhau: $EM = EA$, $FM = FB$. Thay $EF = EM + MF$ vào chu vi. b) $M$ nằm trên $SO$ nên $EF \\perp SO$ (tiếp tuyến tại $M$); $SO$ còn là phân giác của $\\widehat{ASB}$. Tam giác $SEF$ có đường cao đồng thời là ……","a":"a) Chu vi $= SE + EM + MF + SF = SE + EA + FB + SF = SA + SB$. b) $SM$ vừa là đường cao vừa là phân giác của $\\triangle SEF$ nên $\\triangle SEF$ cân tại $S$: $SE = SF$."},{"q":"(Bài 16) Cho $(O; R)$ đường kính $AB$. Kẻ tiếp tuyến $Ax$, lấy $P$ trên $Ax$ ($AP > R$); từ $P$ kẻ tiếp tuyến $PM$ với $(O)$. a) Chứng minh $A, P, M, O$ cùng thuộc một đường tròn. b) Chứng minh $BM \\parallel OP$. c) Đường thẳng vuông góc với $AB$ tại $O$ cắt $BM$ tại $N$. Chứng minh tứ giác $OBNP$ là hình bình hành.","h":"a) $\\widehat{PAO} = \\widehat{PMO} = 90^\\circ$ nên $A, M$ cùng nhìn $PO$ dưới góc ……  b) $PA = PM$, $OA = OM$ nên $PO \\perp AM$; còn $\\widehat{AMB} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn). c) Chứng minh $\\triangle AOP = \\triangle OBN$ (g.c.g) để được $PA = ON$, rồi xét $APNO$.","a":"a) $A, M$ thuộc đường tròn đường kính $PO$. b) $BM \\perp AM$ và $OP \\perp AM$ nên $BM \\parallel OP$. c) $\\triangle AOP = \\triangle OBN$ ($\\widehat{A} = \\widehat{O} = 90^\\circ$, $OA = OB$, $\\widehat{AOP} = \\widehat{OBN}$) nên $PA = ON$; mà $PA \\parallel ON$ nên $APNO$ là hình chữ nhật, $PN \\parallel AO$, $PN = AO = OB$. Cùng với $BN \\parallel OP$, tứ giác $OBNP$ là hình bình hành."},{"q":"(Đề tham khảo, Bài 5) Cho đường tròn $(O; 5\\text{ cm})$ và dây $AB = 8$ cm. Các tiếp tuyến của $(O)$ tại $A$ và $B$ cắt nhau tại $M$; $H$ là giao điểm của $OM$ và $AB$. a) Chứng minh $OM \\perp AB$ tại $H$ và $H$ là trung điểm của $AB$. b) Tính $OH$. c) Tính $OM$ và $AM$ (làm tròn đến $0{,}1$ cm).","h":"a) $MA = MB$, $OA = OB$ nên $OM$ là đường …… của $AB$. b) $AH = 4$; tam giác $OAH$ vuông tại $H$. c) Tam giác $OAM$ vuông tại $A$ có đường cao $AH$: $OA^{2} = OH\\cdot OM$.","a":"b) $OH = \\sqrt{5^{2} - 4^{2}} = 3$ cm. c) $OM = \\dfrac{OA^{2}}{OH} = \\dfrac{25}{3} \\approx 8{,}3$ cm; $AM = \\sqrt{OM^{2} - OA^{2}} = \\dfrac{20}{3} \\approx 6{,}7$ cm."}]}]}];
+
+    const FORM = {
+      url: "https://docs.google.com/forms/d/e/1FAIpQLSfuu8_O-qy5jv7eZsZOblsexJM-LJ9Ufz6C75_VTpcDUbZvNw/formResponse",
+      name: "entry.11377152",
+      cls: "entry.137131090",
+      ma: "entry.66201404",
+      score: "entry.2042843137",
+      detail: "entry.664702397"
+    };
+
+    const NAMES = [
+      "Nguyễn Hải Anh", "Nguyễn Ngọc Anh", "Hà Băng Băng", "Trần Khánh Chi", "Phạm Quốc Cường",
+      "Nguyễn Thị Ngọc Doanh", "Phạm Tâm Đức", "Hoàng Thị Hương Giang", "Trần Hồ Gia Hân", "Trần Quang Hiếu",
+      "Hoàng Phi Hùng", "Nguyễn Mạnh Hùng", "Ngô Gia Huy", "Hoàng Nghĩa Khánh", "Nguyễn Quốc Khánh",
+      "Đồng Ngọc Kim Loan", "Lê Nguyễn Hoàng Long", "Lê Văn Phi Long", "Nguyễn Hoàng Mạnh", "Nguyễn Hoàng Minh",
+      "Đồng Ngọc Trúc My", "Nguyễn Trà My", "Từ Thị Trà My", "Ngô Thị Hồng Mỹ", "Nguyễn Khánh Ngân",
+      "Phan Thanh Ngân", "Lê Nguyễn Thế Ngọc", "Ngô Bảo Ngọc", "Trần Thị Bảo Ngọc", "Nguyễn Thiện Nhân",
+      "Hà Hoàng Ngọc Nhi", "Võ Thị Yến Nhi", "Lê Nguyễn An Nhiên", "Trương Thi Quỳnh Như", "Ngô Gia Phát",
+      "Hoàng Phú Quý", "Phan Hoàng Minh Sang", "Hà Anh Tài", "Nguyễn Gia Minh Thái", "Nguyễn Phạm Đức Thiện",
+      "Hoàng Anh Thơ", "Trần Thị Anh Thơ", "Trần Thị Hoài Trang", "Lê Hồng Tráng", "Nguyễn Hoàng Bảo Trân",
+      "Trần Vũ Bảo Trân", "Trương Bảo Việt", "Nguyễn Thị Kiều Vy"
+    ];
+
+    const CODES = [101, 102, 103, 104, 105];
+    const N = 5;
+    const TIME_LIMIT = 60 * 60; // 60 phút
+    const L = "ABCD";
+    const STORAGE_SESSION = "t9ontap_tinhtuy_session_v1";
+    const STORAGE_HISTORY = "t9ontap_tinhtuy_history_v1";
+
+    // =========================================================================
+    // 2. THUẬT TOÁN TRÁO ĐỀ, ĐÁNH GIÁ SỐ HỌC & TIỆN ÍCH
+    // =========================================================================
+    const $ = s => document.querySelector(s);
+    const f2 = x => (Math.round(x * 100) / 100).toString().replace(".", ",");
+
+    function mul(a) {
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function shuf(arr, r) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(r() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function targets(n, r) {
+      const base = [];
+      for (let i = 0; i < n; i++) base.push(i % 4);
+      let t;
+      for (let k = 0; k < 200; k++) {
+        t = shuf(base, r);
+        let ok = true;
+        for (let i = 2; i < n; i++) if (t[i] === t[i - 1] && t[i] === t[i - 2]) ok = false;
+        if (ok) return t;
+      }
+      return t;
+    }
+
+    // 5 mã đề cố định, mỗi chủ đề được chia đều; làm đủ 5 mã là hết ngân hàng câu hỏi
+    function buildExam(m, seed) {
+      const r = mul(seed);
+      const list = shuf(ALL.filter((_, i) => i % N === m), r);
+      const tg = targets(list.length, r);
+      const mc = list.map((q, i) => {
+        const wrong = shuf([1, 2, 3], r);
+        let w = 0;
+        const opts = [0, 1, 2, 3].map(p => p === tg[i] ? q.o[0] : q.o[wrong[w++]]);
+        return { t: q.t, q: q.q, sol: q.e, opts, ans: tg[i] };
+      });
+      return { m, seed, mc };
+    }
+
+    // Hiển thị chữ có công thức $...$ (giữ an toàn các dấu < >)
+    function M(s) {
+      return String(s).split(/(\$[^$]+\$)/).map((p, k) => {
+        const e = p.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return k % 2 ? e : e.replace(/\n/g, "<br>");
+      }).join("");
+    }
+
+    function fold(x) {
+      return x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+    }
+
+    function renderMath(el) {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(el || document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function showToast(msg, type = "info") {
+      const c = $("#toast-container");
+      const d = document.createElement("div");
+      const cls = {
+        info: "bg-slate-800 text-white",
+        success: "bg-emerald-600 text-white",
+        error: "bg-rose-600 text-white",
+        warning: "bg-amber-500 text-white"
+      };
+      d.className = `${cls[type] || cls.info} px-4 py-3 rounded-xl shadow-lg text-sm font-medium fade-in`;
+      d.textContent = msg;
+      c.appendChild(d);
+      setTimeout(() => {
+        d.style.opacity = "0";
+        d.style.transition = "opacity 0.25s";
+        setTimeout(() => d.remove(), 260);
+      }, 3000);
+    }
+
+    function askConfirm(title, msg) {
+      return new Promise(resolve => {
+        $("#modal-title").textContent = title;
+        $("#modal-msg").textContent = msg;
+        $("#modal-confirm").classList.remove("hidden");
+        const cleanup = (val) => {
+          $("#modal-confirm").classList.add("hidden");
+          $("#modal-ok").onclick = null;
+          $("#modal-cancel").onclick = null;
+          resolve(val);
+        };
+        $("#modal-ok").onclick = () => cleanup(true);
+        $("#modal-cancel").onclick = () => cleanup(false);
+      });
+    }
+
+    // =========================================================================
+    // 3. QUẢN LÝ TRẠNG THÁI, LỊCH SỬ MÃ ĐỀ & CHẤM ĐIỂM + PHÂN TÍCH ĐIỂM YẾU
+    // =========================================================================
+    let ST = null;
+    let timer = null;
+    let selectedCodeIdx = null; // null = tự động chọn mã chưa làm
+
+    function freshAnswers() { return Array(ST_LEN).fill(null); }
+    function freshChecked() { return Array(ST_LEN).fill(false); }
+    let ST_LEN = 0;
+
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_HISTORY) || '{"done":[],"last":null}'); }
+      catch (e) { return { done: [], last: null }; }
+    }
+
+    function markCodeDone(m) {
+      const h = getHistory();
+      if (!h.done.includes(m)) h.done.push(m);
+      h.last = m;
+      try { localStorage.setItem(STORAGE_HISTORY, JSON.stringify(h)); } catch (e) {}
+    }
+
+    function pickNextCodeIdx(excludeCurrent = null) {
+      const h = getHistory();
+      let cands = [0, 1, 2, 3, 4].filter(m => !h.done.includes(m) && m !== excludeCurrent);
+      if (cands.length === 0) {
+        h.done = [];
+        try { localStorage.setItem(STORAGE_HISTORY, JSON.stringify(h)); } catch (e) {}
+        cands = [0, 1, 2, 3, 4].filter(m => m !== excludeCurrent && m !== h.last);
+        if (cands.length === 0) cands = [0, 1, 2, 3, 4];
+      }
+      return cands[Math.floor(Math.random() * cands.length)];
+    }
+
+    function saveSession() {
+      if (!ST) return;
+      try {
+        localStorage.setItem(STORAGE_SESSION, JSON.stringify({
+          m: ST.ex.m,
+          seed: ST.ex.seed,
+          A: ST.A,
+          C: ST.C,
+          t0: ST.t0,
+          name: ST.name,
+          cls: ST.cls,
+          done: ST.done
+        }));
+      } catch (e) {}
+    }
+
+    function computeScore(onlyChecked = false) {
+      const { ex, A, C } = ST;
+      const n = ex.mc.length;
+      let right = 0, checkedCount = 0;
+      const wrong = [], blank = [];
+      const topicMap = {};
+
+      ex.mc.forEach((q, i) => {
+        if (C[i]) checkedCount++;
+        if (onlyChecked && !C[i]) return;
+        const tp = topicMap[q.t] || (topicMap[q.t] = { name: q.t, total: 0, right: 0, wrong: 0, blank: 0 });
+        tp.total++;
+        if (A[i] == null) { blank.push("Câu " + (i + 1) + "[" + q.t + "]"); tp.blank++; }
+        else if (A[i] === q.ans) { right++; tp.right++; }
+        else { wrong.push("Câu " + (i + 1) + "[" + q.t + "]"); tp.wrong++; }
+      });
+
+      // Sắp xếp các chủ đề từ yếu nhất đến mạnh nhất
+      const topics = Object.values(topicMap)
+        .map(t => ({ ...t, missed: t.wrong + t.blank, pct: Math.round((t.right / t.total) * 100) }))
+        .sort((a, b) => a.pct - b.pct || b.missed - a.missed);
+
+      const weakSevere = topics.filter(t => t.pct < 50);
+      const weakMild = topics.filter(t => t.pct >= 50 && t.pct < 100);
+
+      let weakReportText = "";
+      if (weakSevere.length === 0 && weakMild.length === 0) {
+        weakReportText = "Nắm vững toàn bộ kiến thức (đúng 100%).";
+      } else {
+        const parts = [];
+        if (weakSevere.length > 0) parts.push("YẾU (<50%): " + weakSevere.map(t => `${t.name} (${t.right}/${t.total})`).join("; "));
+        if (weakMild.length > 0) parts.push("Cần củng cố: " + weakMild.map(t => `${t.name} (${t.right}/${t.total})`).join("; "));
+        weakReportText = parts.join(" | ");
+      }
+
+      return { n, right, total: right * 10 / n, checkedCount, wrong, blank, topics, weakSevere, weakMild, weakReportText };
+    }
+
+    function updateStatusBar() {
+      const sc = computeScore(true);
+      const n = ST.ex.mc.length;
+      $("#bar-progress").textContent = `${sc.checkedCount}/${n}`;
+      $("#bar-score").textContent = f2(sc.right * 10 / n);
+      $("#bar-prog-fill").style.width = `${(sc.checkedCount / n) * 100}%`;
+      saveSession();
+    }
+
+    function renderTopicReport(sc) {
+      const badge = $("#res-weak-badge");
+      const summary = $("#res-weak-summary");
+      const bars = $("#res-topic-bars");
+
+      if (sc.weakSevere.length === 0 && sc.weakMild.length === 0) {
+        badge.textContent = "🌟 Nắm vững 100%";
+        badge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800";
+        summary.className = "text-xs sm:text-sm p-3.5 rounded-xl mb-3 leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-950";
+        summary.innerHTML = "<strong>Xuất sắc!</strong> Em đã làm đúng toàn bộ các mảng kiến thức trong đề này.";
+      } else if (sc.weakSevere.length > 0) {
+        badge.textContent = `⚠️ Cần ôn gấp ${sc.weakSevere.length} mảng`;
+        badge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800";
+        summary.className = "text-xs sm:text-sm p-3.5 rounded-xl mb-3 leading-relaxed bg-rose-50 border border-rose-200 text-rose-950";
+        const sevList = sc.weakSevere.map(t => `<strong>${t.name}</strong> (${t.right}/${t.total} câu)`).join(", ");
+        const mildList = sc.weakMild.length > 0
+          ? `<div class="mt-1 text-amber-900">• <strong>Cần củng cố thêm:</strong> ${sc.weakMild.map(t => `${t.name} (${t.right}/${t.total})`).join(", ")}.</div>`
+          : "";
+        summary.innerHTML = `<div>• <strong>Kiến thức đang yếu (dưới 50%):</strong> ${sevList}.</div>${mildList}`;
+      } else {
+        badge.textContent = `📌 Cần củng cố ${sc.weakMild.length} mảng`;
+        badge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800";
+        summary.className = "text-xs sm:text-sm p-3.5 rounded-xl mb-3 leading-relaxed bg-amber-50 border border-amber-200 text-amber-950";
+        summary.innerHTML = `<strong>Khá tốt!</strong> Em chỉ cần rà soát lại một vài lỗi nhỏ ở: ${sc.weakMild.map(t => `<strong>${t.name}</strong> (${t.right}/${t.total})`).join(", ")}.`;
+      }
+
+      bars.innerHTML = sc.topics.map(t => {
+        const isWeak = t.pct < 50;
+        const isMid = t.pct >= 50 && t.pct < 100;
+        const barColor = isWeak ? "bg-rose-500" : (isMid ? "bg-amber-500" : "bg-emerald-500");
+        const textColor = isWeak ? "text-rose-700" : (isMid ? "text-amber-700" : "text-emerald-700");
+        const statusLbl = isWeak ? "Yếu" : (isMid ? "Củng cố" : "Tốt");
+        return `
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
+            <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+              <span class="font-semibold text-slate-800 truncate" title="${t.name}">${t.name}</span>
+              <span class="shrink-0 font-bold ${textColor}">${t.right}/${t.total} (${t.pct}% · ${statusLbl})</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full" style="width: ${t.pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. HIỂN THỊ ĐỀ THI & TƯƠNG TÁC TỨC THÌ (CÁCH B)
+    // =========================================================================
+    function renderMC() {
+      const container = $("#mc-list");
+      container.innerHTML = "";
+      const weight = 10 / ST.ex.mc.length;
+      ST.ex.mc.forEach((q, i) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-xs";
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="min-w-0 font-semibold text-slate-900 text-sm sm:text-base leading-relaxed">
+              <span class="text-indigo-600 font-bold">Câu ${i + 1}.</span> ${M(q.q)}
+              <span class="text-xs font-normal text-slate-400">(${f2(weight)}đ · ${q.t})</span>
+            </div>
+            <span id="mc-badge-${i}" class="hidden shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold"></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+            ${q.opts.map((opt, k) => `
+              <label id="mc-lbl-${i}-${k}" class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition text-sm min-w-0">
+                <input type="radio" name="mc-${i}" value="${k}" class="mt-0.5 w-4 h-4 shrink-0" onchange="onSelectMC(${i}, ${k})" />
+                <span class="leading-snug min-w-0 overflow-x-auto"><strong>${L[k]}.</strong> ${M(opt)}</span>
+              </label>
+            `).join("")}
+          </div>
+          <button id="mc-btn-${i}" onclick="onCheckMC(${i})"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm transition">
+            Kiểm tra câu này
+          </button>
+          <div id="mc-sol-${i}" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed overflow-x-auto"></div>
+        `;
+        container.appendChild(card);
+      });
+      renderMath(container);
+    }
+
+    window.onSelectMC = function (i, k) {
+      if (ST.C[i] || ST.done) return;
+      ST.A[i] = k;
+      saveSession();
+    };
+
+    window.onCheckMC = function (i, silent = false) {
+      if (ST.C[i]) return;
+      const picked = ST.A[i];
+      if (picked == null && !silent) {
+        showToast("Em hãy chọn một đáp án A, B, C hoặc D trước khi kiểm tra nhé!", "warning");
+        return;
+      }
+
+      const q = ST.ex.mc[i];
+      ST.C[i] = true;
+      const isOk = picked === q.ans;
+
+      for (let k = 0; k < 4; k++) {
+        const rad = document.querySelector(`input[name="mc-${i}"][value="${k}"]`);
+        if (rad) { rad.disabled = true; rad.checked = (picked === k); }
+        const lbl = $(`#mc-lbl-${i}-${k}`);
+        lbl.classList.remove("hover:bg-slate-50", "cursor-pointer");
+        if (k === q.ans) lbl.classList.add("bg-emerald-50", "border-emerald-400", "text-emerald-950", "font-medium");
+        else if (k === picked) lbl.classList.add("bg-rose-50", "border-rose-400", "text-rose-950");
+      }
+
+      $(`#mc-btn-${i}`).classList.add("hidden");
+      const badge = $(`#mc-badge-${i}`);
+      badge.textContent = isOk ? `✓ Đúng (+${f2(10 / ST.ex.mc.length)}đ)` : (picked == null ? "✗ Bỏ trống (0đ)" : "✗ Sai (0đ)");
+      badge.className = `shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold ${isOk ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}`;
+
+      const sol = $(`#mc-sol-${i}`);
+      sol.className = `mt-4 p-4 rounded-xl text-sm leading-relaxed border overflow-x-auto ${
+        isOk ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-rose-50 border-rose-200 text-rose-950"
+      }`;
+      sol.innerHTML = `
+        <div class="font-bold mb-1">${isOk ? "🎉 Chính xác!" : `💡 Đáp án đúng là ${L[q.ans]}.`}</div>
+        <div><strong>Giải thích:</strong> ${M(q.sol)}</div>
+      `;
+      renderMath(sol);
+      updateStatusBar();
+    };
+
+    function restorePaperUI() {
+      const checked = ST.C.slice();
+      ST.ex.mc.forEach((_, i) => {
+        if (ST.A[i] != null) {
+          const rad = document.querySelector(`input[name="mc-${i}"][value="${ST.A[i]}"]`);
+          if (rad) rad.checked = true;
+        }
+        ST.C[i] = false;
+      });
+      checked.forEach((c, i) => { if (c) onCheckMC(i, true); });
+    }
+
+    // ---------- Tự luận ----------
+    function tlBody(t) {
+      const box = (cls, title, text) => `
+        <details class="mt-2 rounded-lg border ${cls}">
+          <summary class="cursor-pointer px-3 py-1.5 text-xs font-semibold">${title}</summary>
+          <div class="px-3 pb-2 text-sm overflow-x-auto">${M(text)}</div>
+        </details>`;
+      return `<div class="tl-body px-4 pb-4">
+        <div class="bg-slate-100 rounded-xl p-3 mb-2 text-sm">
+          <div class="text-xs font-bold text-slate-500 mb-1">Các bước làm (điền vào chỗ trống ……)</div>
+          <ol class="list-decimal pl-5 space-y-1">${t.steps.map(x => `<li>${M(x)}</li>`).join("")}</ol>
+        </div>
+        ${t.items.map((it, k) => `
+          <div class="border-t border-slate-200 py-3">
+            <div class="text-sm sm:text-base overflow-x-auto"><span class="font-bold text-indigo-600">${k + 1}.</span> ${M(it.q)}</div>
+            ${it.h ? box("bg-amber-50 border-amber-200", "Gợi ý", it.h) : ""}
+            ${box("bg-emerald-50 border-emerald-300", "Đáp số", it.a)}
+          </div>`).join("")}
+      </div>`;
+    }
+
+    function renderTL() {
+      const list = $("#tl-list");
+      const flat = [];
+      let html = "";
+      TL.forEach(g => {
+        html += `<h2 class="text-base font-extrabold text-indigo-950 pt-2">${g.name}</h2>`;
+        g.types.forEach(t => {
+          flat.push(t);
+          html += `<details class="bg-white rounded-2xl border border-slate-200 shadow-xs" data-i="${flat.length - 1}">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sm sm:text-base">▸ ${flat.length}. ${M(t.title)}
+              <span class="block text-xs font-normal text-slate-500">${t.src} · ${t.items.length} bài</span></summary>
+          </details>`;
+        });
+      });
+      list.innerHTML = html;
+      renderMath(list);
+      list.querySelectorAll("details[data-i]").forEach(d => d.addEventListener("toggle", () => {
+        if (d.open && !d.querySelector(".tl-body")) {
+          d.insertAdjacentHTML("beforeend", tlBody(flat[+d.dataset.i]));
+          renderMath(d.querySelector(".tl-body"));
+        }
+      }));
+    }
+
+    function showTab(name) {
+      const tn = name === "tn";
+      $("#view-tn").classList.toggle("hidden", !tn);
+      $("#view-tl").classList.toggle("hidden", tn);
+      [["#tab-tn", tn, "Trắc nghiệm"], ["#tab-tl", !tn, "Tự luận"]].forEach(([id, on, label]) => {
+        const b = $(id);
+        b.textContent = label;
+        b.setAttribute("aria-selected", on);
+        b.className = `py-2.5 rounded-xl font-bold text-sm border transition ${
+          on ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"}`;
+      });
+    }
+
+    // =========================================================================
+    // 5. KHỞI CHẠY BÀI THI, ĐẾM NGƯỢC 60 PHÚT & NỘP BÀI VỀ GOOGLE FORM
+    // =========================================================================
+    function startExam(m, seed, savedA = null, savedC = null, savedT0 = null) {
+      const name = $("#nm").value.trim();
+      const cls = $("#cl").value.trim() || "9.1";
+
+      const ex = buildExam(m, seed);
+      ST_LEN = ex.mc.length;
+      ST = {
+        ex,
+        A: savedA || freshAnswers(),
+        C: savedC || freshChecked(),
+        t0: savedT0 || Date.now(),
+        name,
+        cls,
+        done: false,
+        payload: null,
+        sc: null
+      };
+
+      $("#screen-start").classList.add("hidden");
+      $("#result-banner").classList.add("hidden");
+      $("#screen-exam").classList.remove("hidden");
+      $("#exam-status-bar").classList.remove("hidden");
+      $("#btn-home-top").classList.remove("hidden");
+      $("#btn-submit-top").classList.remove("hidden");
+      $("#exam-toolbar").classList.remove("hidden");
+      $("#bottom-submit-box").classList.remove("hidden");
+
+      $("#bar-student-name").textContent = `${name} (${cls})`;
+      $("#bar-exam-code").textContent = `Mã ${CODES[m]}`;
+
+      renderMC();
+      restorePaperUI();
+      updateStatusBar();
+
+      clearInterval(timer);
+      tick();
+      timer = setInterval(tick, 1000);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`Đã mở Mã đề ${CODES[m]} (lần tráo #${seed % 1000}).`, "info");
+    }
+
+    function tick() {
+      if (!ST || ST.done) return;
+      const left = TIME_LIMIT - Math.floor((Date.now() - ST.t0) / 1000);
+      if (left <= 0) {
+        $("#bar-timer").textContent = "00:00";
+        clearInterval(timer);
+        showToast("Đã hết 60 phút! Hệ thống tự động chấm và nộp bài.", "warning");
+        finalizeSubmit(true);
+        return;
+      }
+      const mm = String(Math.floor(left / 60)).padStart(2, "0");
+      const ss = String(left % 60).padStart(2, "0");
+      $("#bar-timer").textContent = `${mm}:${ss}`;
+    }
+
+    async function sendToGoogleForm(p) {
+      const body = new URLSearchParams();
+      body.append(FORM.name, p.name);
+      body.append(FORM.cls, p.cls);
+      body.append(FORM.ma, p.ma);
+      body.append(FORM.score, p.score);
+      body.append(FORM.detail, p.detail);
+      await fetch(FORM.url, { method: "POST", mode: "no-cors", body });
+    }
+
+    async function doSendScore() {
+      const stEl = $("#res-sync-status");
+      const retryBtn = $("#btn-resend");
+      retryBtn.classList.add("hidden");
+      stEl.className = "inline-flex items-center gap-2 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800";
+      stEl.textContent = "⏳ Đang gửi điểm & báo cáo kiến thức về cho Thầy Ngọc...";
+      try {
+        await sendToGoogleForm(ST.payload);
+        stEl.className = "inline-flex items-center gap-2 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800";
+        stEl.textContent = "✅ Đã gửi điểm & báo cáo kiến thức về cho Thầy Ngọc!";
+        showToast("Đã gửi điểm và báo cáo điểm yếu về Google Drive!", "success");
+      } catch (e) {
+        stEl.className = "inline-flex items-center gap-2 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800";
+        stEl.textContent = "❌ Chưa gửi được điểm (kiểm tra kết nối mạng).";
+        retryBtn.classList.remove("hidden");
+      }
+    }
+
+    function finalizeSubmit(auto = false) {
+      if (!ST || ST.done) return;
+      showTab("tn");
+      ST.done = true;
+      clearInterval(timer);
+
+      // Tự động chấm toàn bộ các câu chưa bấm kiểm tra
+      ST.ex.mc.forEach((_, i) => onCheckMC(i, true));
+
+      markCodeDone(ST.ex.m);
+      const sc = computeScore(false);
+      ST.sc = sc;
+      const spentSec = Math.min(TIME_LIMIT, Math.floor((Date.now() - ST.t0) / 1000));
+      const spentStr = `${Math.floor(spentSec / 60)}p ${spentSec % 60}s`;
+
+      // Đưa báo cáo kiến thức yếu lên đầu cột Chi tiết để Thầy Ngọc nhìn thấy ngay trên Google Sheets
+      ST.payload = {
+        name: ST.name,
+        cls: ST.cls,
+        ma: String(CODES[ST.ex.m]),
+        score: f2(sc.total),
+        detail: `[BÁO CÁO KIẾN THỨC] ${sc.weakReportText} || Mã ${CODES[ST.ex.m]} (lần tráo ${ST.ex.seed}) | Đúng: ${sc.right}/${sc.n} câu | Thời gian: ${spentStr} | Sai: ${sc.wrong.join(", ") || "không"} | Bỏ trống: ${sc.blank.join(", ") || "không"}${auto ? " | (tự nộp khi hết giờ)" : ""}`
+      };
+      saveSession();
+
+      // Hiển thị kết quả tổng hợp & báo cáo điểm yếu ngay phía trên bài làm đã chấm
+      $("#btn-submit-top").classList.add("hidden");
+      $("#exam-toolbar").classList.add("hidden");
+      $("#bottom-submit-box").classList.add("hidden");
+      $("#result-banner").classList.remove("hidden");
+
+      $("#res-title").textContent = `${ST.name} – Lớp ${ST.cls}`;
+      $("#res-meta").textContent = `Mã đề ${CODES[ST.ex.m]} (lần tráo #${ST.ex.seed % 1000}) • Thời gian làm bài: ${spentStr}`;
+      $("#res-score").textContent = `${f2(sc.total)} / 10`;
+      $("#res-right").textContent = `${sc.right} / ${sc.n}`;
+      $("#res-wrong").textContent = sc.wrong.length;
+      $("#res-blank").textContent = sc.blank.length;
+
+      renderTopicReport(sc);
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      doSendScore();
+    }
+
+    // =========================================================================
+    // 6. KHỞI TẠO GIAO DIỆN TRANG CHỦ & SỰ KIỆN
+    // =========================================================================
+    function fillNames(query) {
+      const sl = $("#nm");
+      const cur = sl.value;
+      sl.innerHTML = "";
+      const o0 = document.createElement("option");
+      o0.value = "";
+      o0.textContent = "— Chọn họ và tên của em (Lớp 9.1) —";
+      sl.appendChild(o0);
+
+      const k = fold(query || "").trim();
+      const list = NAMES.filter(n => !k || fold(n).includes(k));
+      list.forEach(n => {
+        const o = document.createElement("option");
+        o.value = n;
+        o.textContent = n;
+        sl.appendChild(o);
+      });
+
+      if (list.length === 1 && k) sl.value = list[0];
+      else if (list.includes(cur)) sl.value = cur;
+    }
+
+    function renderCodeButtons() {
+      const c = $("#codes");
+      c.innerHTML = "";
+      const h = getHistory();
+
+      CODES.forEach((code, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        const isDone = h.done.includes(idx);
+        const isSel = selectedCodeIdx === idx;
+        b.className = `py-2.5 rounded-xl font-bold text-sm border transition ${
+          isSel
+            ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+            : isDone
+              ? "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
+              : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+        }`;
+        b.innerHTML = isDone ? `${code} <span class="text-[10px]">✓</span>` : `${code}`;
+        b.onclick = () => {
+          selectedCodeIdx = (selectedCodeIdx === idx) ? null : idx;
+          renderCodeButtons();
+        };
+        c.appendChild(b);
+      });
+
+      const hBox = $("#completed-history-box");
+      if (h.done.length > 0) {
+        const listStr = h.done.map(i => CODES[i]).join(", ");
+        hBox.innerHTML = `📌 Em đã hoàn thành mã đề: <strong>${listStr}</strong> (${h.done.length}/5). Nếu không chọn cụ thể, hệ thống sẽ tự động phát mã đề mới chưa làm.`;
+        hBox.classList.remove("hidden");
+      } else {
+        hBox.classList.add("hidden");
+      }
+    }
+
+    function initApp() {
+      fillNames("");
+      renderCodeButtons();
+      showTab("tn");
+      renderTL();
+      $("#tab-tn").addEventListener("click", () => showTab("tn"));
+      $("#tab-tl").addEventListener("click", () => showTab("tl"));
+      $("#btn-open-all").addEventListener("click", () => document.querySelectorAll("#tl-list details[data-i]").forEach(d => d.open = true));
+      $("#btn-close-all").addEventListener("click", () => document.querySelectorAll("#tl-list details").forEach(d => d.open = false));
+
+      $("#flt").addEventListener("input", e => fillNames(e.target.value));
+
+      // Nút Bắt đầu làm bài
+      $("#btn-start").addEventListener("click", () => {
+        const err = $("#err-box");
+        if (!$("#nm").value.trim()) {
+          err.textContent = "Em vui lòng chọn Họ và tên của mình trong danh sách lớp 9.1 trước khi bắt đầu!";
+          err.classList.remove("hidden");
+          return;
+        }
+        err.classList.add("hidden");
+        const m = selectedCodeIdx !== null ? selectedCodeIdx : pickNextCodeIdx();
+        const seed = Math.floor(Math.random() * 900000) + 100000;
+        startExam(m, seed);
+      });
+
+      // Nút Tráo đề mới khi đang làm
+      $("#btn-shuffle-now").addEventListener("click", async () => {
+        const ok = await askConfirm("Tráo đề mới?", "Thao tác này sẽ đổi sang một mã đề mới và xóa các câu em đang làm dở. Em có muốn tiếp tục?");
+        if (!ok) return;
+        const nextM = pickNextCodeIdx(ST.ex.m);
+        const seed = Math.floor(Math.random() * 900000) + 100000;
+        startExam(nextM, seed);
+      });
+
+      // Nút Nộp bài (trên & dưới)
+      const handleSubmitClick = async () => {
+        const sc = computeScore(true);
+        const n = ST.ex.mc.length;
+        const rem = n - sc.checkedCount;
+        const msg = rem > 0
+          ? `Em còn ${rem} câu chưa bấm "Kiểm tra". Nếu nộp bài ngay, hệ thống sẽ tự động chấm tất cả các câu còn lại và gửi điểm cho Thầy Ngọc.`
+          : `Em đã kiểm tra đủ ${n}/${n} câu! Bấm "Đồng ý" để chốt điểm và gửi kết quả về cho Thầy Ngọc.`;
+        const ok = await askConfirm("Xác nhận nộp bài?", msg);
+        if (ok) finalizeSubmit(false);
+      };
+      $("#btn-submit-top").addEventListener("click", handleSubmitClick);
+      $("#btn-submit-bottom").addEventListener("click", handleSubmitClick);
+
+      // Nút Làm lại (tự động đổi sang mã đề khác & tráo câu)
+      $("#btn-retry-new").addEventListener("click", () => {
+        const nextM = pickNextCodeIdx(ST.ex.m);
+        const seed = Math.floor(Math.random() * 900000) + 100000;
+        startExam(nextM, seed);
+      });
+
+      // Nút gửi lại nếu lỗi mạng
+      $("#btn-resend").addEventListener("click", doSendScore);
+
+      // Nút sao chép kết quả
+      $("#btn-copy-res").addEventListener("click", () => {
+        const weakStr = ST.sc ? ` | ${ST.sc.weakReportText}` : "";
+        const txt = `${ST.name} – Lớp ${ST.cls} – Mã ${CODES[ST.ex.m]}: ${ST.payload.score}/10${weakStr}`;
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Đã chép kết quả & báo cáo kiến thức!", "success");
+        } catch (e) {
+          showToast("Không thể sao chép tự động.", "warning");
+        }
+        ta.remove();
+      });
+
+      // Về trang chủ
+      const goHome = async () => {
+        showTab("tn");
+        if (ST && !ST.done) {
+          const ok = await askConfirm("Về trang chủ?", "Bài làm hiện tại sẽ được lưu tạm để em làm tiếp sau. Em muốn quay về trang chủ?");
+          if (!ok) return;
+        }
+        clearInterval(timer);
+        $("#screen-exam").classList.add("hidden");
+        $("#result-banner").classList.add("hidden");
+        $("#exam-status-bar").classList.add("hidden");
+        $("#btn-home-top").classList.add("hidden");
+        $("#screen-start").classList.remove("hidden");
+        selectedCodeIdx = null;
+        renderCodeButtons();
+        checkResumeCard();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      $("#btn-home-top").addEventListener("click", goHome);
+      $("#btn-back-home").addEventListener("click", goHome);
+
+      checkResumeCard();
+    }
+
+    function checkResumeCard() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_SESSION) || "null");
+        if (s && !s.done && s.A && s.C) {
+          $("#resume-text").innerHTML = `📌 Em đang có bài làm dở: <strong>${s.name}</strong> – <strong>Mã đề ${CODES[s.m]}</strong>.`;
+          $("#resume-card").classList.remove("hidden");
+          $("#btn-resume").onclick = () => {
+            $("#flt").value = "";
+            fillNames("");
+            $("#nm").value = s.name || "";
+            startExam(s.m, s.seed, s.A, s.C, s.t0);
+          };
+        } else {
+          $("#resume-card").classList.add("hidden");
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
